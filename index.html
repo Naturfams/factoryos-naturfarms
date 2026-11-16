@@ -4951,13 +4951,13 @@ function abrirCMRPedido(pedidoId){
   loadCMR(pedidoId)
 }
 
-// Documento imprimible: formato CMR con casillas numeradas, 3 ejemplares
+// Documento imprimible: formato CMR con casillas numeradas, 4 ejemplares
 function cmrImprimirDoc(c){
   const d=c.datos||{}
   const h=v=>cmrEsc(v||'').replace(/\n/g,'<br>')
   const box=(n,es,en,cont,extra)=>'<div class="b" style="'+(extra||'')+'"><div class="l"><span class="n">'+n+'</span> '+es+' <i>/ '+en+'</i></div><div class="v">'+cont+'</div></div>'
   const lineas=(d.lineas||[]).map(l=>'<tr><td>'+h(l.marcas)+'</td><td class="r">'+h(l.bultos)+'</td><td>'+h(l.embalaje)+'</td><td>'+h(l.naturaleza)+'</td><td class="r">'+(l.peso?Math.round(parseFloat(l.peso)).toLocaleString('es-ES'):'')+'</td><td>'+h(cmrVolLinea(l))+'</td></tr>').join('')
-  const ejemplares=[['1','Ejemplar para el remitente','Copy for sender','#c0392b'],['2','Ejemplar para el destinatario','Copy for consignee','#2563a8'],['3','Ejemplar para el transportista','Copy for carrier','#2d7a3a']]
+  const ejemplares=[['1','Ejemplar para el remitente','Copy for sender','#c0392b'],['2','Ejemplar para el destinatario','Copy for consignee','#2563a8'],['3','Ejemplar para el transportista','Copy for carrier','#2d7a3a'],['4','Ejemplar para el archivo','Copy for file','#555555']]
   const hoja=([num,es,en,col])=>'<div class="hoja" style="--c:'+col+'">'+
     '<div class="cab"><div><div class="eje">'+num+' · '+es+' <i>/ '+en+'</i></div><div class="tit">CARTA DE PORTE INTERNACIONAL <i>/ INTERNATIONAL CONSIGNMENT NOTE</i></div>'+
       '<div class="sub">Este transporte queda sometido al Convenio CMR (Ginebra, 19-5-1956) · This carriage is subject to the CMR Convention</div></div>'+
