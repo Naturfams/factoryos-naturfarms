@@ -1266,6 +1266,7 @@ tr:hover td{background:var(--bg)}
 <div class="modal-bg" id="modal-pedido">
   <div class="modal">
     <h3 id="pedido-modal-titulo">Nuevo pedido <button class="close-btn" onclick="closeModal('modal-pedido')">×</button></h3>
+    <div id="np-auditoria" style="display:none;font-size:12px;color:var(--text2);background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;margin:-4px 0 12px;line-height:1.6"></div>
     <input type="hidden" id="np-id">
     <div class="form-sec">Origen</div>
     <div class="origen-opts">
@@ -1501,11 +1502,11 @@ tr:hover td{background:var(--bg)}
     <input type="hidden" id="cr-id">
     <div id="cr-info" style="font-size:13px;color:var(--text2);margin-bottom:12px;line-height:1.6"></div>
     <div class="fg" id="cr-base-wrap"><label>Importe del abono al cliente (€ sin IVA)</label><input type="number" id="cr-base" step="0.01" min="0"></div>
-    <div style="font-size:13px;font-weight:600;margin-bottom:8px">¿El proveedor ha aceptado la reclamación? <span style="font-weight:400;color:var(--text2);font-size:12px">(al cerrar, por defecto: sí, manda el abono)</span></div>
-    <label class="cr-opt" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--border2);border-radius:var(--radius);margin-bottom:8px;cursor:pointer"><input type="radio" name="cr-resp" value="aceptada" onchange="crToggle()" style="margin-top:3px"><span><strong style="color:var(--green-text)">Sí, la ha aceptado</strong><br><span style="font-size:12px;color:var(--text2)">El proveedor nos manda el abono. No es un gasto para nosotros.</span></span></label>
-    <label class="cr-opt" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--border2);border-radius:var(--radius);margin-bottom:8px;cursor:pointer"><input type="radio" name="cr-resp" value="parcial" onchange="crToggle()" style="margin-top:3px"><span><strong style="color:var(--orange-text)">En parte</strong><br><span style="font-size:12px;color:var(--text2)">El proveedor asume una parte; el resto es coste nuestro.</span>
-      <div id="cr-parcial-wrap" style="display:none;margin-top:6px"><input type="number" id="cr-parcial" step="0.01" min="0" placeholder="€ que asume el proveedor (sin IVA)" style="width:240px"></div></span></label>
-    <label class="cr-opt" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--border2);border-radius:var(--radius);margin-bottom:8px;cursor:pointer"><input type="radio" name="cr-resp" value="rechazada" onchange="crToggle()" style="margin-top:3px"><span><strong style="color:var(--red-text)">No la acepta</strong><br><span style="font-size:12px;color:var(--text2)">El proveedor no manda el abono: el abono al cliente es un gasto nuestro y resta margen.</span></span></label>
+    <div style="font-size:13px;font-weight:600;margin-bottom:8px">¿<span class="cr-quien-may">El proveedor</span> ha aceptado la reclamación? <span style="font-weight:400;color:var(--text2);font-size:12px">(al cerrar, por defecto: sí, manda el abono)</span></div>
+    <label class="cr-opt" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--border2);border-radius:var(--radius);margin-bottom:8px;cursor:pointer"><input type="radio" name="cr-resp" value="aceptada" onchange="crToggle()" style="margin-top:3px"><span><strong style="color:var(--green-text)">Sí, la ha aceptado</strong><br><span style="font-size:12px;color:var(--text2)"><span class="cr-quien-may">El proveedor</span> nos manda el abono. No es un gasto para nosotros.</span></span></label>
+    <label class="cr-opt" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--border2);border-radius:var(--radius);margin-bottom:8px;cursor:pointer"><input type="radio" name="cr-resp" value="parcial" onchange="crToggle()" style="margin-top:3px"><span><strong style="color:var(--orange-text)">En parte</strong><br><span style="font-size:12px;color:var(--text2)"><span class="cr-quien-may">El proveedor</span> asume una parte; el resto es coste nuestro.</span>
+      <div id="cr-parcial-wrap" style="display:none;margin-top:6px"><input type="number" id="cr-parcial" step="0.01" min="0" placeholder="€ que asume (sin IVA)" style="width:240px"></div></span></label>
+    <label class="cr-opt" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--border2);border-radius:var(--radius);margin-bottom:8px;cursor:pointer"><input type="radio" name="cr-resp" value="rechazada" onchange="crToggle()" style="margin-top:3px"><span><strong style="color:var(--red-text)">No la acepta</strong><br><span style="font-size:12px;color:var(--text2)"><span class="cr-quien-may">El proveedor</span> no manda el abono: el abono al cliente es un gasto nuestro y resta margen.</span></span></label>
     <div class="err-box" id="cr-err"></div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
       <button class="btn" onclick="closeModal('modal-cerrar-reclamacion')">Cancelar</button>
@@ -2049,21 +2050,30 @@ tr:hover td{background:var(--bg)}
     </div>
     <div id="rc-importe-detalle" style="display:none;font-size:12px;color:var(--text2);margin-top:4px;padding:8px 12px;background:var(--bg);border-radius:var(--radius);border:1px solid var(--border)"></div>
 
+    <div id="rc-reclamar-sec" style="display:none">
+      <div class="form-sec">¿A quién se reclama?</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:10px" id="rc-reclamar-opts">
+        <label class="rc-ra" style="display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:2px solid var(--border2);border-radius:var(--radius);cursor:pointer"><input type="radio" name="rc-reclamar" value="proveedor" onchange="rcReclamarCambia()" style="width:auto;min-height:0;margin-top:2px"><span><strong><i class="ti ti-building-store"></i> Al proveedor</strong><br><span id="rc-ra-prov" style="font-size:12px;color:var(--text2)"></span></span></label>
+        <label class="rc-ra" style="display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:2px solid var(--border2);border-radius:var(--radius);cursor:pointer"><input type="radio" name="rc-reclamar" value="transportista" onchange="rcReclamarCambia()" style="width:auto;min-height:0;margin-top:2px"><span><strong><i class="ti ti-truck"></i> Al transportista</strong><br><span style="font-size:12px;color:var(--text2)">Problema durante el transporte</span></span></label>
+        <label class="rc-ra" style="display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:2px solid var(--border2);border-radius:var(--radius);cursor:pointer"><input type="radio" name="rc-reclamar" value="ninguno" onchange="rcReclamarCambia()" style="width:auto;min-height:0;margin-top:2px"><span><strong><i class="ti ti-home"></i> A nadie</strong><br><span style="font-size:12px;color:var(--text2)">El abono es gasto nuestro</span></span></label>
+      </div>
+      <div class="fg" id="rc-transp-wrap" style="display:none"><label>Transportista</label><select id="rc-transportista" onchange="rcReclamarCambia()"><option value="">— Elige el transportista —</option></select><div id="rc-transp-info" style="font-size:11.5px;color:var(--text3);margin-top:3px"></div></div>
+    </div>
     <div id="rc-proveedor-bloque" style="display:none;margin-bottom:14px">
       <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px 12px;background:var(--bg);border-radius:var(--radius);border:1px solid var(--border)">
         <input type="checkbox" id="rc-enviada-proveedor" style="width:18px;height:18px">
-        <span style="font-size:13px;font-weight:500">Reclamación enviada al proveedor</span>
+        <span style="font-size:13px;font-weight:500">Reclamación enviada <span class="rc-a-quien">al proveedor</span></span>
       </label>
       <div class="frow" style="margin-top:10px">
-        <div class="fg"><label>Respuesta del proveedor</label>
+        <div class="fg"><label>Respuesta <span class="rc-del-quien">del proveedor</span></label>
           <select id="rc-respuesta-prov" onchange="rcToggleParcial()">
             <option value="">Pendiente de respuesta</option>
-            <option value="aceptada">Aceptada — el proveedor manda el abono (sin gasto nuestro)</option>
+            <option value="aceptada">Aceptada — nos manda el abono (sin gasto nuestro)</option>
             <option value="parcial">Aceptada en parte</option>
             <option value="rechazada">No la acepta — el abono es gasto nuestro</option>
           </select>
         </div>
-        <div class="fg" id="rc-parcial-wrap" style="display:none"><label>Importe que asume el proveedor (€ sin IVA)</label><input type="number" id="rc-importe-prov" step="0.01" min="0"></div>
+        <div class="fg" id="rc-parcial-wrap" style="display:none"><label>Importe que asume <span class="rc-quien-asume">el proveedor</span> (€ sin IVA)</label><input type="number" id="rc-importe-prov" step="0.01" min="0"></div>
       </div>
     </div>
 
@@ -3045,7 +3055,7 @@ async function loadDashboard(){
   externos.forEach(x=>{
     const enviado=x.pedido_proveedor
     const accion=enviado?'—':'<button class="btn btn-sm" onclick="marcarPedidoProveedor(\''+x.id+'\')"><i class="ti ti-send"></i>Marcar enviado</button>'
-    const estadoEnvio=enviado?'<span class="badge b-ok"><i class="ti ti-check"></i> Enviado</span>':'<span class="badge b-warn">Pendiente</span>'
+    const estadoEnvio=enviado?'<span class="badge b-ok"><i class="ti ti-check"></i> Enviado</span>':x.pedido_proveedor_en?'<span class="badge b-low"><i class="ti ti-refresh-alert"></i> Modificado · reenviar</span>':'<span class="badge b-warn">Pendiente</span>'
     rowsProv+='<tr><td>'+x.referencia+'</td><td>'+x.proveedor+'</td><td>'+(x.clientes?.nombre||'—')+'</td><td>'+x.palets+'</td><td>'+badgeHtml(x.estado)+'</td><td>'+estadoEnvio+'</td><td>'+accion+'</td></tr>'
     cardsProv+='<div class="order-card">'+
       '<div class="order-card-top">'+
@@ -3800,7 +3810,7 @@ async function loadCuadroMandos(){
       miniStat(cerradas,'Cerradas','var(--green-text)')+miniStat(graves,'Graves','var(--red-text)')+
       '</div><div style="font-size:12px;color:var(--text2);line-height:1.7">Importe acumulado: <strong style="color:var(--text)">'+importeTotal.toFixed(2)+'€</strong>'+
       '<br>Coste real para nosotros (sin IVA): <strong style="color:var(--red-text)">'+rc.reduce((s,r)=>s+rcCosteNuestro(r),0).toFixed(2)+'€</strong>'+
-      (rc.some(r=>rcEsProveedor(r)&&(rcRespuesta(r)==='aceptada'||rcRespuesta(r)==='parcial'))?' · asumido por proveedores: <strong style="color:var(--green-text)">'+rc.reduce((s,r)=>s+Math.max(0,(parseFloat(r.importe_base)||parseFloat(r.importe)||0)-rcCosteNuestro(r)),0).toFixed(2)+'€</strong>':'')+'</div>':
+      (rc.some(r=>rcEsProveedor(r)&&(rcRespuesta(r)==='aceptada'||rcRespuesta(r)==='parcial'))?' · asumido por proveedores y transportistas: <strong style="color:var(--green-text)">'+rc.reduce((s,r)=>s+Math.max(0,(parseFloat(r.importe_base)||parseFloat(r.importe)||0)-rcCosteNuestro(r)),0).toFixed(2)+'€</strong>':'')+'</div>':
       '<div class="empty">Sin reclamaciones registradas</div>'
 
     const ult=(tarifasUlt||[])[0]
@@ -3957,13 +3967,10 @@ async function renderTablaPedidos(data){
       '<td style="max-width:170px;white-space:normal;line-height:1.4">'+ps+'</td>'+
       '<td>'+p.palets+'</td><td>'+(cajas||'—')+'</td><td>'+(p.lote||'—')+'</td>'+
       '<td title="'+pedDestTit(p)+'">'+pedDestTxt(p)+'</td>'+
-      '<td>'+(p.transportistas?.nombre||'—')+'</td><td>'+fmt(p.fecha_recogida)+'</td>'+
+      '<td>'+(p.transportistas?.nombre||'—')+'</td><td>'+fmt(p.fecha_recogida)+(p._atrasado?'<br><span class="badge b-low" title="Su fecha ya pasó y no se ha marcado como enviado"><i class="ti ti-alert-triangle"></i> Sin enviar</span>':'')+'</td>'+
       '<td>'+badgeHtml(p.estado)+'</td>'+
       '<td style="max-width:110px;white-space:normal;font-size:11px;color:var(--text2)">'+( p.observaciones||'—')+'</td>'+
-      '<td style="font-size:10px;color:var(--text3);white-space:normal">'+
-        (p.modificado_en?'✏️ '+fmtDt(p.modificado_en)+(p.modificado_por?' · '+p.modificado_por:'')+'<br>':'')+
-        (p.anulado_en?'<span style="color:var(--red)">🚫 '+fmtDt(p.anulado_en)+(p.anulado_por?' · '+p.anulado_por:'')+'</span>':'')+
-      '</td>'+
+      '<td style="font-size:10.5px;color:var(--text3);white-space:nowrap;line-height:1.5">'+pedAuditoriaHtml(p,false)+'</td>'+
       (canEdit?'<td style="white-space:nowrap">'+
         (p.estado!=="Anulado"&&p.estado!=="Enviado"?'<button class="btn btn-sm btn-danger" style="margin-right:4px" data-id="'+p.id+'" data-ref="'+p.referencia+'" onclick="anularPedido(this.dataset.id,this.dataset.ref)"><i class="ti ti-ban"></i></button>':'')+
         '<button class="btn btn-sm" data-id="'+p.id+'" onclick="editarPedido(this.dataset.id)"><i class="ti ti-edit"></i></button>'+
@@ -3986,12 +3993,13 @@ async function renderTablaPedidos(data){
       '<div class="order-card-row"><span class="lbl">Lote</span><span>'+(p.lote||'—')+'</span></div>'+
       '<div class="order-card-row"><span class="lbl">Destino</span><span>'+pedDestTxt(p)+'</span></div>'+
       '<div class="order-card-row"><span class="lbl">Transportista</span><span>'+(p.transportistas?.nombre||'—')+'</span></div>'+
-      '<div class="order-card-row"><span class="lbl">Recogida</span><span>'+fmt(p.fecha_recogida)+'</span></div>'+
+      '<div class="order-card-row"><span class="lbl">Recogida</span><span>'+fmt(p.fecha_recogida)+(p._atrasado?' <span class="badge b-low"><i class="ti ti-alert-triangle"></i> Sin enviar</span>':'')+'</span></div>'+
       (p.observaciones?'<div class="order-card-row"><span class="lbl">Obs.</span><span>'+p.observaciones+'</span></div>':'')+
+      '<div style="font-size:11px;color:var(--text3);line-height:1.5;margin-top:6px;padding-top:6px;border-top:1px solid var(--border)">'+pedAuditoriaHtml(p,true)+'</div>'+
       accionesBtns+
     '</div>'
   })
-  const tabla='<table class="desktop-table tabla-compacta"><thead><tr><th>Ref</th><th>Cliente</th><th>Origen</th><th>Productos</th><th>Palets</th><th>Cajas</th><th>Lote</th><th>Destino</th><th>Transp.</th><th>Recogida</th><th>Estado</th><th>Obs.</th><th>Auditoría</th>'+(canEdit?'<th></th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table>'
+  const tabla='<table class="desktop-table tabla-compacta"><thead><tr><th>Ref</th><th>Cliente</th><th>Origen</th><th>Productos</th><th>Palets</th><th>Cajas</th><th>Lote</th><th>Destino</th><th>Transp.</th><th>Recogida</th><th>Estado</th><th>Obs.</th><th>Creado / modificado</th>'+(canEdit?'<th></th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table>'
   const cardsWrap='<div class="mobile-cards">'+(cards||'<div class="empty">Sin pedidos</div>')+'</div>'
   return tabla+cardsWrap
 }
@@ -4000,6 +4008,7 @@ async function renderTablaPedidos(data){
 function abrirModalNuevoPedido(){
   document.getElementById('np-id').value=''
   document.getElementById('pedido-modal-titulo').childNodes[0].textContent='Nuevo pedido '
+  {const a=document.getElementById('np-auditoria');if(a){a.style.display='none';a.innerHTML=''}}
   document.getElementById('btn-guardar-pedido').innerHTML='<i class="ti ti-check"></i>Crear pedido'
   ;['np-cliente','np-tipopalet','np-trans'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''})
   ;['np-lote','np-obs','np-idiomas','np-erp'].forEach(id=>document.getElementById(id).value='')
@@ -4019,6 +4028,13 @@ function abrirModalNuevoPedido(){
 function abrirEditar(id){editarPedido(id)}
 function abrirAnular(id,ref){anularPedido(id,ref)}
 
+// Quién creó el pedido y cuándo, y quién lo modificó por última vez
+function pedAuditoriaHtml(p,largo){
+  const cre='<i class="ti ti-circle-plus"></i> '+(largo?'Creado ':'')+(p.creado_en?fmtDt(p.creado_en):'—')+' · <strong>'+tpEsc(p.creado_por||'desconocido')+'</strong>'
+  const mod=p.modificado_en?'<i class="ti ti-edit"></i> '+(largo?'Última modificación ':'')+fmtDt(p.modificado_en)+' · <strong>'+tpEsc(p.modificado_por||'desconocido')+'</strong>':(largo?'<i class="ti ti-edit"></i> Sin modificaciones':'')
+  const anu=p.anulado_en?'<span style="color:var(--red)"><i class="ti ti-ban"></i> '+(largo?'Anulado ':'')+fmtDt(p.anulado_en)+(p.anulado_por?' · <strong>'+tpEsc(p.anulado_por)+'</strong>':'')+'</span>':''
+  return [cre,mod,anu].filter(Boolean).join(largo?'<br>':'<br>')
+}
 async function editarPedido(id){
   npBuscablesFijos()
   const {data:p}=await db.from('pedidos').select('*').eq('id',id).single()
@@ -4027,6 +4043,7 @@ async function editarPedido(id){
   document.getElementById('np-id').value=p.id
   _editandoReferencia=p.referencia
   document.getElementById('pedido-modal-titulo').childNodes[0].textContent='Editar '+p.referencia+' '
+  {const a=document.getElementById('np-auditoria');if(a){a.innerHTML=pedAuditoriaHtml(p,true);a.style.display='block'}}
   document.getElementById('btn-guardar-pedido').innerHTML='<i class="ti ti-check"></i>Guardar cambios'
   document.getElementById('np-cliente').value=p.cliente_id||'';autoIdiomas();npSyncClienteInput()
   {const _cli=(clientes||[]).find(c=>c.id===p.cliente_id);npPoblarAlmacenFinal(p.almacen_final_id||'');npPoblarDestinos(destinoDePedido(p,_cli),destHabitual(_cli,npAlmFinal()))}
@@ -4046,10 +4063,35 @@ async function editarPedido(id){
   if(prods&&prods.length)prods.forEach(pr=>{addProductoLinea(pr.fruta,pr.producto||'',pr.num_cajas||'',pr.confeccion||'',pr.peso_bruto||'',pr.tipo_palet||'',pr.num_palets||'',pr.calibre||'',pr.precio||'',pr.precio_compra||'');npCalcPesoLinea(lineaCount)})
   else addProductoLinea(p.fruta||'')
   openModal('modal-pedido')
+  // Foto del formulario tal como se abre: para saber después si se ha cambiado algo que afecte al proveedor
+  _npFotoProv=null
+  setTimeout(()=>{try{_npFotoProv=npLeerParaProveedor()}catch(e){}},250)
+}
+let _npFotoProv=null
+function npLeerParaProveedor(){
+  const g=id=>document.getElementById(id)?.value||null
+  return {datos:{proveedor:typeof origenActual!=='undefined'&&origenActual!=='propio'?origenActual:null,fecha_recogida:g('np-fecha'),palets:parseFloat(g('np-palets'))||0,observaciones:g('np-obs'),lote:g('np-lote')},lineas:getProductosForm()}
 }
 
 let _guardandoPedido=false
 
+// ¿Qué ha cambiado que el proveedor tenga que saber? (devuelve la lista de cambios)
+function pedCambiosProveedor(antes,datos,lineasAntes,lineasNuevas){
+  const c=[],dif=(a,b)=>String(a??'').trim()!==String(b??'').trim()
+  if(dif(antes.proveedor,datos.proveedor))c.push('proveedor')
+  if(dif(antes.fecha_recogida,datos.fecha_recogida))c.push('fecha')
+  if(Number(antes.palets||0)!==Number(datos.palets||0))c.push('palets')
+  if('precio_compra' in datos&&Number(antes.precio_compra||0)!==Number(datos.precio_compra||0))c.push('precio de compra')
+  if(dif(antes.observaciones,datos.observaciones)&&'observaciones' in datos)c.push('observaciones')
+  if(dif(antes.lote,datos.lote))c.push('lote')
+  const campos=[['fruta','producto'],['producto','variedad'],['confeccion','confección'],['tipo_palet','tipo de palet'],['num_palets','palets'],['num_cajas','cajas'],['peso_bruto','peso'],['calibre','calibre'],['precio_compra','precio de compra']]
+  if(lineasAntes.length!==lineasNuevas.length)c.push('líneas de producto')
+  const num=new Set(['num_palets','num_cajas','peso_bruto','precio_compra'])
+  if(lineasAntes.length===lineasNuevas.length)lineasNuevas.forEach((l,i)=>{const a=lineasAntes[i]||{};campos.forEach(([k,txt])=>{if(!(k in l))return
+    const distinto=num.has(k)?Number(a[k]||0)!==Number(l[k]||0):dif(a[k],l[k])
+    if(distinto&&!c.includes(txt))c.push(txt)})})
+  return c
+}
 async function guardarPedido(){
   if(_guardandoPedido)return // evita doble envío
   const id=document.getElementById('np-id').value
@@ -4075,7 +4117,10 @@ async function guardarPedido(){
     let pedidoId=id
     if(id){
       // Comprobar si han cambiado cantidades (cajas, palets o peso) en alguna línea para reiniciar a Pendiente
-      const {data:lineasAntiguas}=await db.from('pedido_productos').select('num_cajas,num_palets,peso_bruto').eq('pedido_id',id).order('orden')
+      const [{data:lineasAntiguas},{data:pedAntes}]=await Promise.all([
+        db.from('pedido_productos').select('*').eq('pedido_id',id).order('orden'),
+        db.from('pedidos').select('*').eq('id',id).single()
+      ])
       const cantidadesIguales=(lineasAntiguas||[]).length===lineas.length&&(lineasAntiguas||[]).every((la,i)=>
         (la.num_cajas||0)===(lineas[i].num_cajas||0)&&
         (la.num_palets||0)===(lineas[i].num_palets||0)&&
@@ -4085,10 +4130,17 @@ async function guardarPedido(){
         datos.estado='Pendiente'
         datos.stock_descontado=false
       }
+      // Pedido de proveedor ya enviado: si cambia algo que le afecta, hay que volver a mandárselo
+      // Se compara el formulario al abrirlo con el formulario al guardar (así no salta por diferencias de formato)
+      const fotoAhora=npLeerParaProveedor()
+      const cambiosProv=pedAntes?.pedido_proveedor&&(pedAntes.proveedor||datos.proveedor)?
+        (_npFotoProv?pedCambiosProveedor(_npFotoProv.datos,fotoAhora.datos,_npFotoProv.lineas,fotoAhora.lineas):pedCambiosProveedor(pedAntes,datos,lineasAntiguas||[],lineas)):[]
+      if(cambiosProv.length)datos.pedido_proveedor=false
       const {error}=await db.from('pedidos').update({...datos,modificado_en:new Date().toISOString(),modificado_por:currentPerfil?.nombre}).eq('id',id)
       if(error){toast('Error: '+error.message,'err');return}
       await db.from('pedido_productos').delete().eq('pedido_id',id)
-      toast(cantidadesIguales?'Pedido actualizado ✓':'Pedido actualizado — vuelve a Pendiente por cambio de cantidades ✓')
+      toast(cambiosProv.length?'Pedido actualizado — hay que volver a mandarlo al proveedor (cambia: '+cambiosProv.join(', ')+')':cantidadesIguales?'Pedido actualizado ✓':'Pedido actualizado — vuelve a Pendiente por cambio de cantidades ✓',cambiosProv.length?'err':undefined)
+      if(cambiosProv.length&&typeof actualizarBadgePedProv==='function')actualizarBadgePedProv()
       const clienteNombreMod=clientes.find(c=>c.id===cid)?.nombre
       notificarTelegram('modificado',{
         referencia:_editandoReferencia||id,
@@ -4110,7 +4162,11 @@ async function guardarPedido(){
       }
       const ref='P-'+String(siguienteNum).padStart(4,'0')
       const estadoInicial=(!id&&document.getElementById('np-marcar-enviado')?.checked)?'Enviado':'Pendiente'
-      const {data:nuevo,error}=await db.from('pedidos').insert({...datos,referencia:ref,estado:estadoInicial}).select().single()
+      let {data:nuevo,error}=await db.from('pedidos').insert({...datos,referencia:ref,estado:estadoInicial,creado_por:currentPerfil?.nombre||null}).select().single()
+      if(error&&/creado_por/.test(error.message||'')){
+        // Falta la columna creado_por (SQL sin ejecutar): se guarda igual sin ella
+        ({data:nuevo,error}=await db.from('pedidos').insert({...datos,referencia:ref,estado:estadoInicial}).select().single())
+      }
       if(error){toast('Error: '+error.message,'err');return}
       pedidoId=nuevo.id
       toast('Pedido '+ref+' creado ✓')
@@ -6191,15 +6247,16 @@ async function guardarProveedor(){
 
 // ── PREPARACIÓN ───────────────────────────────────────────────
 async function loadPreparacion(){
-  const hoy=new Date().toISOString().split('T')[0]
-  // Mostrar todos los pedidos propios con fecha de recogida desde hoy en adelante,
-  // EXCEPTO Anulados. Los Enviados se quedan hasta que pase su fecha de salida.
-  const {data}=await db.from('pedidos').select('*,clientes(nombre),transportistas(nombre)')
-    .is('proveedor',null)
-    .gte('fecha_recogida',hoy)
-    .not('estado','eq','Anulado')
-    .order('fecha_recogida')
-  const todos=data||[]
+  const hoy=new Date().toLocaleDateString('sv-SE')
+  // Pedidos propios desde hoy en adelante (excepto Anulados). Los Enviados se quedan hasta que pase su fecha.
+  // Además, los de días anteriores que NO se marcaron como enviados siguen apareciendo en Hoy hasta que se envíen.
+  const [{data},{data:atras}]=await Promise.all([
+    db.from('pedidos').select('*,clientes(nombre),transportistas(nombre)')
+      .is('proveedor',null).gte('fecha_recogida',hoy).not('estado','eq','Anulado').order('fecha_recogida'),
+    db.from('pedidos').select('*,clientes(nombre),transportistas(nombre)')
+      .is('proveedor',null).lt('fecha_recogida',hoy).in('estado',['Pendiente','En preparación','Listo']).order('fecha_recogida')
+  ])
+  const todos=[...(atras||[]).map(p=>({...p,_atrasado:true})),...(data||[])]
   const activos=todos.filter(p=>p.estado==='Pendiente'||p.estado==='En preparación')
   const listos=todos.filter(p=>p.estado==='Listo')
   const enviados=todos.filter(p=>p.estado==='Enviado')
@@ -6260,7 +6317,7 @@ async function renderTablaPrep(data){
     rows+='<tr><td>'+p.referencia+'</td><td>'+(p.clientes?.nombre||'—')+'</td>'+
       '<td style="max-width:220px;white-space:normal">'+ps+'</td>'+
       '<td>'+p.palets+'</td><td>'+(p.lote||'—')+'</td>'+
-      '<td>'+(p.transportistas?.nombre||'—')+'</td><td>'+fmt(p.fecha_recogida)+'</td>'+
+      '<td>'+(p.transportistas?.nombre||'—')+'</td><td>'+fmt(p.fecha_recogida)+(p._atrasado?'<br><span class="badge b-low" title="Su fecha ya pasó y no se ha marcado como enviado"><i class="ti ti-alert-triangle"></i> Sin enviar</span>':'')+'</td>'+
       '<td style="max-width:140px;white-space:normal;font-size:11px;color:var(--text2)">'+(p.observaciones||'')+'</td>'+
       '<td>'+badgeHtml(p.estado)+'</td>'+
       '<td style="white-space:nowrap">'+accionBtn+
@@ -6275,7 +6332,7 @@ async function renderTablaPrep(data){
       '<div class="order-card-row"><span class="lbl">Palets</span><span>'+p.palets+'</span></div>'+
       '<div class="order-card-row"><span class="lbl">Lote</span><span>'+(p.lote||'—')+'</span></div>'+
       '<div class="order-card-row"><span class="lbl">Transportista</span><span>'+(p.transportistas?.nombre||'—')+'</span></div>'+
-      '<div class="order-card-row"><span class="lbl">Recogida</span><span>'+fmt(p.fecha_recogida)+'</span></div>'+
+      '<div class="order-card-row"><span class="lbl">Recogida</span><span>'+fmt(p.fecha_recogida)+(p._atrasado?' <span class="badge b-low"><i class="ti ti-alert-triangle"></i> Sin enviar</span>':'')+'</span></div>'+
       (p.observaciones?'<div class="order-card-row"><span class="lbl">Obs.</span><span>'+p.observaciones+'</span></div>':'')+
       '<div class="order-card-actions">'+accionBtn+'<button class="btn btn-sm" data-id="'+p.id+'" onclick="editarPedido(this.dataset.id)"><i class="ti ti-edit"></i>Editar</button></div>'+
     '</div>'
@@ -6484,7 +6541,7 @@ async function loadCalidad(){
       '<div class="order-card-prods">'+ps+'</div>'+
       '<div class="order-card-row"><span class="lbl">Calibre</span><span>'+qcCalibresHtml(prods)+'</span></div>'+
       '<div class="order-card-row"><span class="lbl">Palets</span><span>'+p.palets+'</span></div>'+
-      '<div class="order-card-row"><span class="lbl">Recogida</span><span>'+fmt(p.fecha_recogida)+'</span></div>'+
+      '<div class="order-card-row"><span class="lbl">Recogida</span><span>'+fmt(p.fecha_recogida)+(p._atrasado?' <span class="badge b-low"><i class="ti ti-alert-triangle"></i> Sin enviar</span>':'')+'</span></div>'+
       (idiomasHtml?'<div class="order-card-row"><span class="lbl">Idiomas</span><span>'+idiomasHtml+'</span></div>':'')+
       '<div class="order-card-actions"><button class="btn btn-sm btn-primary" data-id="'+p.id+'" onclick="openQC(this.dataset.id)"><i class="ti ti-clipboard-check"></i>Revisar</button></div>'+
     '</div>'
@@ -8446,14 +8503,17 @@ function renderTablaPedProv(data,mostrarBoton=true){
       return s
     }).join('') || (p.fruta||'—')
 
+    const reenviar=!p.pedido_proveedor&&!!p.pedido_proveedor_en&&p.estado!=='Anulado'
     const estadoProv=p.estado==='Anulado'
       ?'<span class="badge b-fail">🚫 Anulado</span><div style="font-size:10px;color:var(--red)">'+(p.anulado_en?fmtDt(p.anulado_en)+' · '+(p.anulado_por||'—'):'')+'</div>'
       :p.pedido_proveedor
         ?'<span class="badge b-pass"><i class="ti ti-check"></i> Enviado</span><div style="font-size:11px;color:var(--text3)">'+fmtDt(p.pedido_proveedor_en)+(p.pedido_proveedor_por?' · '+p.pedido_proveedor_por:'')+'</div>'
-        :'<span class="badge b-warn">Pendiente</span>'
+        :reenviar
+          ?'<span class="badge b-low"><i class="ti ti-refresh-alert"></i> Modificado · volver a enviar</span><div style="font-size:11px;color:var(--text3)">Enviado el '+fmtDt(p.pedido_proveedor_en)+(p.modificado_en?' · modificado '+fmtDt(p.modificado_en)+(p.modificado_por?' por '+p.modificado_por:''):'')+'</div>'
+          :'<span class="badge b-warn">Pendiente</span>'
 
     const btnEnviar=mostrarBoton&&!p.pedido_proveedor
-      ?'<button class="btn btn-sm btn-primary" data-id="'+p.id+'" onclick="marcarPedidoProveedor(this.dataset.id)"><i class="ti ti-send"></i>Marcar enviado</button>'
+      ?'<button class="btn btn-sm btn-primary" data-id="'+p.id+'" onclick="marcarPedidoProveedor(this.dataset.id)"><i class="ti ti-send"></i>'+(reenviar?'Marcar reenviado':'Marcar enviado')+'</button>'
       :''
 
     const precioCompraHtml=p.precio_compra?'<span style="color:var(--red);font-weight:600">'+parseFloat(p.precio_compra).toFixed(2)+' €/kg compra</span>':'—'
@@ -8474,13 +8534,13 @@ function renderTablaPedProv(data,mostrarBoton=true){
     cards+='<div class="order-card">'+
       '<div class="order-card-top">'+
         '<div><div class="order-card-ref">'+p.referencia+'</div><div class="order-card-client">'+(p.proveedor||'—')+'</div></div>'+
-        (p.pedido_proveedor?'<span class="badge b-pass">✓ Enviado</span>':'<span class="badge b-warn">Pendiente</span>')+
+        (p.pedido_proveedor?'<span class="badge b-pass">✓ Enviado</span>':reenviar?'<span class="badge b-low">Modificado · reenviar</span>':'<span class="badge b-warn">Pendiente</span>')+
       '</div>'+
       '<div style="font-size:12px;padding:6px 0;border-top:1px solid var(--border)">'+psStr+'</div>'+
       '<div class="order-card-row"><span class="lbl">Cliente</span><span>'+(p.clientes?.nombre||'—')+'</span></div>'+
       '<div class="order-card-row"><span class="lbl">Palets</span><span>'+p.palets+'</span></div>'+
       '<div class="order-card-row"><span class="lbl">Lote</span><span>'+(p.lote||'—')+'</span></div>'+
-      '<div class="order-card-row"><span class="lbl">Recogida</span><span>'+fmt(p.fecha_recogida)+'</span></div>'+
+      '<div class="order-card-row"><span class="lbl">Recogida</span><span>'+fmt(p.fecha_recogida)+(p._atrasado?' <span class="badge b-low"><i class="ti ti-alert-triangle"></i> Sin enviar</span>':'')+'</span></div>'+
       '<div class="order-card-row"><span class="lbl">Estado pedido</span><span>'+badgeHtml(p.estado)+'</span></div>'+
       (p.pedido_proveedor?'<div class="order-card-row"><span class="lbl">Enviado</span><span>'+fmtDt(p.pedido_proveedor_en)+(p.pedido_proveedor_por?' · '+p.pedido_proveedor_por:'')+'</span></div>':'')+
       (btnEnviar?'<div class="order-card-actions">'+btnEnviar+'</div>':'')+
@@ -8548,8 +8608,8 @@ async function marcarPedidoProveedor(id){
 async function actualizarBadgePrep(){
   const hoy=new Date().toISOString().split('T')[0]
   const {count}=await db.from('pedidos').select('*',{count:'exact',head:true})
-    .is('proveedor',null).gte('fecha_recogida',hoy)
-    .in('estado',['Pendiente','En preparación'])
+    .is('proveedor',null)
+    .in('estado',['Pendiente','En preparación'])  // también los de días anteriores sin enviar
     .not('estado','eq','Anulado')
   const badge=document.getElementById('badge-prep')
   if(badge){badge.textContent=count||0;badge.style.display=(count&&count>0)?'inline-flex':'none'}
@@ -9472,8 +9532,23 @@ async function eliminarResultado(id){
 // ── RECLAMACIONES ─────────────────────────────────────────────
 let rcFotosSubidas=[] // urls de fotos ya subidas en la sesión actual del modal
 
+let _rcPedido=null,_rcEditando=null
+function rcReclamarSel(){return document.querySelector('input[name=rc-reclamar]:checked')?.value||'ninguno'}
+function rcReclamarCambia(){
+  const ra=rcReclamarSel(),p=_rcPedido
+  document.querySelectorAll('.rc-ra').forEach(l=>l.style.borderColor=l.querySelector('input').checked?'var(--accent)':'var(--border2)')
+  document.getElementById('rc-transp-wrap').style.display=ra==='transportista'?'block':'none'
+  document.getElementById('rc-proveedor-bloque').style.display=ra==='ninguno'?'none':'block'
+  const tNom=(transportistas||[]).find(t=>t.id===document.getElementById('rc-transportista').value)?.nombre
+  const quien=ra==='transportista'?(tNom||'el transportista'):(p?.proveedor||'el proveedor')
+  document.querySelectorAll('.rc-a-quien').forEach(x=>x.textContent=ra==='transportista'?'al transportista'+(tNom?' ('+tNom+')':''):'al proveedor')
+  document.querySelectorAll('.rc-del-quien').forEach(x=>x.textContent=ra==='transportista'?'del transportista':'del proveedor')
+  document.querySelectorAll('.rc-quien-asume').forEach(x=>x.textContent=quien)
+  const tp=(transportistas||[]).find(t=>t.id===document.getElementById('rc-transportista').value)
+  document.getElementById('rc-transp-info').textContent=tp?[tp.contacto,tp.telefono,tp.email].filter(Boolean).join(' · '):''
+}
 async function cargarDatosPedidoReclamacion(pedidoId){
-  if(!pedidoId){document.getElementById('rc-info-pedido').style.display='none';document.getElementById('rc-proveedor-bloque').style.display='none';return}
+  if(!pedidoId){document.getElementById('rc-info-pedido').style.display='none';document.getElementById('rc-proveedor-bloque').style.display='none';document.getElementById('rc-reclamar-sec').style.display='none';_rcPedido=null;return}
   const {data:p}=await db.from('pedidos').select('*,clientes(nombre)').eq('id',pedidoId).single()
   if(!p)return
   const {data:prods}=await db.from('pedido_productos').select('*').eq('pedido_id',pedidoId).order('orden')
@@ -9489,7 +9564,19 @@ async function cargarDatosPedidoReclamacion(pedidoId){
   document.getElementById('rc-info-confeccion').textContent=confecciones||'—'
   const productosStr=(prods||[]).map(pr=>pr.fruta+(pr.producto?' — '+pr.producto:'')+(pr.num_palets?' ('+pr.num_palets+'pal)':'')).join(', ')
   document.getElementById('rc-info-productos').textContent=productosStr||'—'
-  document.getElementById('rc-proveedor-bloque').style.display=p.proveedor?'block':'none'
+  // ¿A quién se reclama? Por defecto: al proveedor si es mercancía de proveedor; si no, a nadie
+  _rcPedido=p
+  document.getElementById('rc-reclamar-sec').style.display='block'
+  const optProv=document.querySelector('input[name=rc-reclamar][value=proveedor]')
+  optProv.disabled=!p.proveedor;optProv.closest('label').style.opacity=p.proveedor?'':'.45'
+  document.getElementById('rc-ra-prov').textContent=p.proveedor||'Mercancía propia: no hay proveedor'
+  const selT=document.getElementById('rc-transportista')
+  selT.innerHTML='<option value="">— Elige el transportista —</option>'+(transportistas||[]).map(t=>'<option value="'+t.id+'">'+tpEsc(t.nombre)+(t.id===p.transportista_id?' (el del pedido)':'')+'</option>').join('')
+  const rcAct=_rcEditando
+  const ra=rcAct?.reclamar_a||(rcAct?(p.proveedor?'proveedor':'ninguno'):(p.proveedor?'proveedor':'ninguno'))
+  document.querySelectorAll('input[name=rc-reclamar]').forEach(r=>r.checked=r.value===ra)
+  selT.value=rcAct?.transportista_id||p.transportista_id||''
+  rcReclamarCambia()
   const elErp=document.getElementById('rc-pedido-erp')
   if(elErp&&!elErp.value&&p.numero_pedido_erp)elErp.value=p.numero_pedido_erp
 }
@@ -9528,6 +9615,8 @@ async function abrirModalReclamacion(reclamacionId=null){
   document.getElementById('rc-estado').value='abierta'
   document.getElementById('rc-fecha').value=new Date().toISOString().split('T')[0]
   document.getElementById('rc-enviada-proveedor').checked=false
+  _rcEditando=null;_rcPedido=null
+  document.getElementById('rc-reclamar-sec').style.display='none'
   document.getElementById('rc-respuesta-prov').value=''
   document.getElementById('rc-importe-prov').value=''
   rcToggleParcial()
@@ -9565,6 +9654,8 @@ async function abrirModalReclamacion(reclamacionId=null){
       document.getElementById('rc-gravedad').value=rc.gravedad||'moderada'
       document.getElementById('rc-estado').value=rc.estado||'abierta'
       document.getElementById('rc-enviada-proveedor').checked=!!rc.enviada_proveedor
+      _rcEditando=rc
+      if(_rcPedido){const ra=rc.reclamar_a||(_rcPedido.proveedor?'proveedor':'ninguno');document.querySelectorAll('input[name=rc-reclamar]').forEach(r=>r.checked=r.value===ra);document.getElementById('rc-transportista').value=rc.transportista_id||_rcPedido.transportista_id||'';rcReclamarCambia()}
       document.getElementById('rc-respuesta-prov').value=rc.respuesta_proveedor||(rc.estado==='cerrada'?'aceptada':'')
       document.getElementById('rc-importe-prov').value=rc.importe_proveedor??''
       rcToggleParcial()
@@ -9607,14 +9698,20 @@ async function guardarReclamacion(){
     enviada_proveedor:enviadaProv,
     registrado_por:currentPerfil?.nombre
   }
-  // Respuesta del proveedor (solo pedidos de proveedor)
-  if(document.getElementById('rc-proveedor-bloque').style.display!=='none'){
+  // A quién se reclama
+  const reclamarA=rcReclamarSel()
+  datos.reclamar_a=reclamarA
+  datos.transportista_id=reclamarA==='transportista'?(document.getElementById('rc-transportista').value||null):null
+  if(reclamarA==='transportista'&&!datos.transportista_id){err.textContent='Elige el transportista al que se reclama';err.style.display='block';return}
+  if(reclamarA==='ninguno'){datos.respuesta_proveedor=null;datos.importe_proveedor=null;datos.enviada_proveedor=false}
+  // Respuesta del proveedor o del transportista
+  if(reclamarA!=='ninguno'&&document.getElementById('rc-proveedor-bloque').style.display!=='none'){
     const resp=document.getElementById('rc-respuesta-prov').value||null
     datos.respuesta_proveedor=resp
     datos.importe_proveedor=resp==='aceptada'?(datos.importe_base||null):resp==='parcial'?(parseFloat(document.getElementById('rc-importe-prov').value)||0):resp==='rechazada'?0:null
-    if(resp==='parcial'&&datos.importe_base&&datos.importe_proveedor>datos.importe_base){err.textContent='El importe que asume el proveedor no puede ser mayor que el abono';err.style.display='block';return}
+    if(resp==='parcial'&&datos.importe_base&&datos.importe_proveedor>datos.importe_base){err.textContent='El importe que asume '+(reclamarA==='transportista'?'el transportista':'el proveedor')+' no puede ser mayor que el abono';err.style.display='block';return}
   }
-  if(enviadaProv){
+  if(enviadaProv&&reclamarA!=='ninguno'&&!(_rcEditando?.enviada_proveedor)){
     datos.enviada_proveedor_en=new Date().toISOString()
     datos.enviada_proveedor_por=currentPerfil?.nombre
   }
@@ -9674,11 +9771,13 @@ function renderTablaReclamaciones(data){
     const gc=gravColor[r.gravedad]||gravColor.moderada
     const ec=estColor[r.estado]||estColor.abierta
     const _resp=rcRespuesta(r)
-    const respProv=_resp==='aceptada'?'<span class="badge b-ok" title="Sin coste para nosotros"><i class="ti ti-circle-check"></i> Aceptada por prov.</span>':
-      _resp==='parcial'?'<span class="badge b-warn" title="Coste nuestro: '+rcCosteNuestro(r).toFixed(2)+' €">Parcial: prov. '+(parseFloat(r.importe_proveedor)||0).toFixed(2)+' €</span>':
-      _resp==='rechazada'?'<span class="badge b-low" title="Gasto nuestro: '+rcCosteNuestro(r).toFixed(2)+' €"><i class="ti ti-x"></i> No aceptada por prov. · gasto nuestro</span>':''
-    const proveedorTick=p?.proveedor?(r.estado==='cerrada'?'':(r.enviada_proveedor?'<span class="badge b-pass"><i class="ti ti-check"></i> Enviada a prov.</span>':'<span class="badge b-warn">Sin enviar a prov.</span>'))+(respProv?' '+respProv:''):
-      '<span class="badge b-low" style="background:var(--bg3);color:var(--text2)" title="Mercancía propia: el abono es gasto nuestro">Gasto propio</span>'
+    const quien=rcResponsable(r),ab=quien==='transportista'?'transp.':'prov.'
+    const respProv=!quien?'':_resp==='aceptada'?'<span class="badge b-ok" title="Sin coste para nosotros"><i class="ti ti-circle-check"></i> Aceptada por '+ab+'</span>':
+      _resp==='parcial'?'<span class="badge b-warn" title="Coste nuestro: '+rcCosteNuestro(r).toFixed(2)+' €">Parcial: '+ab+' '+(parseFloat(r.importe_proveedor)||0).toFixed(2)+' €</span>':
+      _resp==='rechazada'?'<span class="badge b-low" title="Gasto nuestro: '+rcCosteNuestro(r).toFixed(2)+' €"><i class="ti ti-x"></i> No aceptada por '+ab+' · gasto nuestro</span>':''
+    const proveedorTick=quien?'<div style="font-size:11px;margin-bottom:2px"><i class="ti ti-'+(quien==='transportista'?'truck':'building-store')+'"></i> '+(quien==='transportista'?'Transportista':'Proveedor')+': <strong>'+tpEsc(rcNombreResponsable(r))+'</strong></div>'+
+      (r.estado==='cerrada'?'':(r.enviada_proveedor?'<span class="badge b-pass"><i class="ti ti-check"></i> Enviada a '+ab+'</span>':'<span class="badge b-warn">Sin enviar a '+ab+'</span>'))+(respProv?' '+respProv:''):
+      '<span class="badge b-low" style="background:var(--bg3);color:var(--text2)" title="No se reclama a nadie: el abono es gasto nuestro">Gasto propio</span>'
     const numFotos=r._numFotos||0
     const importeStr=r.importe?parseFloat(r.importe).toFixed(2)+' €':'—'
     const puedeCerrar=r.estado!=='cerrada'
@@ -9724,8 +9823,8 @@ function rcToggleParcial(){
 }
 
 async function cerrarReclamacion(id){
-  const {data:rc}=await db.from('reclamaciones').select('*,pedidos(proveedor,referencia)').eq('id',id).single()
-  if(rc?.pedidos?.proveedor){abrirCierreProveedor(rc);return}
+  const {data:rc}=await db.from('reclamaciones').select('*,pedidos(proveedor,referencia,transportista_id)').eq('id',id).single()
+  if(rc&&rcResponsable(rc)){abrirCierreProveedor(rc);return}
   if(!rc?.importe){
     const importe=prompt('Indica el importe reclamado (€) antes de cerrar:')
     if(importe===null)return
@@ -9750,7 +9849,10 @@ function abrirCierreProveedor(rc){
   const base=parseFloat(rc.importe_base)||(rc.importe?Math.round(rc.importe/(1+(rc.iva_porcentaje||4)/100)*100)/100:0)
   document.getElementById('cr-id').value=rc.id
   document.getElementById('cr-base').value=base||''
-  document.getElementById('cr-info').innerHTML='Pedido <strong>'+(rc.pedidos?.referencia||'—')+'</strong> · proveedor <strong>'+(rc.pedidos?.proveedor||'')+'</strong>'+
+  const esT=rcResponsable(rc)==='transportista'
+  document.querySelectorAll('.cr-quien').forEach(x=>x.textContent=esT?'el transportista':'el proveedor')
+  document.querySelectorAll('.cr-quien-may').forEach(x=>x.textContent=esT?'El transportista':'El proveedor')
+  document.getElementById('cr-info').innerHTML='Pedido <strong>'+(rc.pedidos?.referencia||'—')+'</strong> · '+(esT?'transportista':'proveedor')+' <strong>'+tpEsc(rcNombreResponsable(rc))+'</strong>'+
     '<br>Abono al cliente: <strong>'+(base?base.toFixed(2)+' € sin IVA':'sin importe')+'</strong>'+(rc.importe?' ('+parseFloat(rc.importe).toFixed(2)+' € con IVA)':'')
   document.getElementById('cr-base-wrap').style.display=base?'none':'block'
   document.querySelectorAll('input[name=cr-resp]').forEach(r=>r.checked=r.value===(rc.respuesta_proveedor||'aceptada'))
@@ -9769,10 +9871,10 @@ async function confirmarCierreProveedor(){
   const err=document.getElementById('cr-err');err.style.display='none'
   const resp=document.querySelector('input[name=cr-resp]:checked')?.value
   const base=parseFloat(document.getElementById('cr-base').value)||0
-  if(!resp){err.textContent='Indica si el proveedor ha aceptado la reclamación';err.style.display='block';return}
+  if(!resp){err.textContent='Indica si ha aceptado la reclamación';err.style.display='block';return}
   if(!base){err.textContent='Indica el importe del abono (sin IVA)';err.style.display='block';return}
   let asume=resp==='aceptada'?base:resp==='rechazada'?0:parseFloat(document.getElementById('cr-parcial').value)
-  if(resp==='parcial'&&(isNaN(asume)||asume<=0||asume>=base)){err.textContent='En aceptación parcial, el importe que asume el proveedor debe ser mayor que 0 y menor que '+base.toFixed(2)+' €';err.style.display='block';return}
+  if(resp==='parcial'&&(isNaN(asume)||asume<=0||asume>=base)){err.textContent='En aceptación parcial, el importe que asume debe ser mayor que 0 y menor que '+base.toFixed(2)+' €';err.style.display='block';return}
   const upd={estado:'cerrada',cerrada_en:new Date().toISOString(),cerrada_por:currentPerfil?.nombre,respuesta_proveedor:resp,importe_proveedor:asume,importe_base:base}
   const {data:rc}=await db.from('reclamaciones').select('importe,iva_porcentaje').eq('id',id).single()
   if(!rc?.importe)upd.importe=Math.round(base*(1+((rc?.iva_porcentaje)||4)/100)*100)/100
@@ -9780,16 +9882,27 @@ async function confirmarCierreProveedor(){
   if(error){err.textContent='Error: '+error.message;err.style.display='block';return}
   closeModal('modal-cerrar-reclamacion')
   const coste=base-asume
-  toast(resp==='aceptada'?'Cerrada: el proveedor asume el abono, sin coste para nosotros ✓':'Cerrada ✓ — coste para nosotros: '+coste.toFixed(2)+' €')
+  toast(resp==='aceptada'?'Cerrada: asume el abono, sin coste para nosotros ✓':'Cerrada ✓ — coste para nosotros: '+coste.toFixed(2)+' €')
   loadReclamaciones()
   loadReclamacionesHistorico()
 }
 
 // Coste real de una reclamación para nosotros (sin IVA)
 // - Mercancía propia: el abono siempre es gasto nuestro.
-// - Mercancía de proveedor: si se cierra, el proveedor la ha aceptado y manda el abono (sin gasto para nosotros),
-//   salvo que se marque "el proveedor no la acepta" (gasto nuestro) o "en parte".
-function rcEsProveedor(r){return !!(r.pedidos?.proveedor||r._proveedor)}
+// - Reclamada al proveedor o al transportista: si se cierra, la ha aceptado y manda el abono (sin gasto nuestro),
+//   salvo que se marque "no la acepta" (gasto nuestro) o "en parte".
+function rcResponsable(r){
+  if(r.reclamar_a)return r.reclamar_a==='ninguno'?null:r.reclamar_a
+  return (r.pedidos?.proveedor||r._proveedor)?'proveedor':null
+}
+function rcNombreResponsable(r){
+  const q=rcResponsable(r)
+  if(q==='transportista')return (transportistas||[]).find(t=>t.id===r.transportista_id)?.nombre||'transportista'
+  if(q==='proveedor')return r.pedidos?.proveedor||r._proveedor||'proveedor'
+  return ''
+}
+// ¿Hay un tercero (proveedor o transportista) que paga el abono?
+function rcEsProveedor(r){return !!rcResponsable(r)}
 function rcRespuesta(r){return r.respuesta_proveedor||(rcEsProveedor(r)&&r.estado==='cerrada'?'aceptada':null)}
 function rcCosteNuestro(r){
   const base=parseFloat(r.importe_base)||parseFloat(r.importe)||0
@@ -9809,7 +9922,7 @@ async function cargarConteoFotos(reclamaciones){
 }
 
 async function loadReclamaciones(){
-  const {data}=await db.from('reclamaciones').select('*,pedidos(referencia,fecha_recogida,proveedor,clientes(nombre))').not('estado','eq','cerrada').order('fecha',{ascending:false})
+  const {data}=await db.from('reclamaciones').select('*,pedidos(referencia,fecha_recogida,proveedor,transportista_id,clientes(nombre))').not('estado','eq','cerrada').order('fecha',{ascending:false})
   const conFotos=await cargarConteoFotos(data||[])
   document.getElementById('tabla-reclam-abiertas').innerHTML=renderTablaReclamaciones(conFotos)
 }
@@ -9818,7 +9931,7 @@ async function loadReclamacionesHistorico(){
   const desde=document.getElementById('reclam-desde')?.value
   const hasta=document.getElementById('reclam-hasta')?.value
   const estado=document.getElementById('reclam-estado')?.value
-  let q=db.from('reclamaciones').select('*,pedidos(referencia,fecha_recogida,proveedor,clientes(nombre))').order('fecha',{ascending:false})
+  let q=db.from('reclamaciones').select('*,pedidos(referencia,fecha_recogida,proveedor,transportista_id,clientes(nombre))').order('fecha',{ascending:false})
   if(desde)q=q.gte('fecha',desde)
   if(hasta)q=q.lte('fecha',hasta)
   if(estado)q=q.eq('estado',estado)
@@ -9835,9 +9948,12 @@ async function eliminarReclamacion(id){
 }
 
 async function generarPDFReclamacion(id){
-  const {data:r}=await db.from('reclamaciones').select('*,pedidos(referencia,fecha_recogida,lote,palets,destinatario,proveedor,clientes(nombre))').eq('id',id).single()
+  const {data:r}=await db.from('reclamaciones').select('*,pedidos(referencia,fecha_recogida,lote,palets,destinatario,destino_mercancia,proveedor,transportista_id,clientes(nombre))').eq('id',id).single()
   if(!r){toast('No se encontró la reclamación','err');return}
   const p=r.pedidos
+  const aTransp=rcResponsable(r)==='transportista'
+  const tr=aTransp?(transportistas||[]).find(t=>t.id===r.transportista_id):null
+  const {data:cmrs}=aTransp?await db.from('cmrs').select('numero,datos').eq('pedido_id',r.pedido_id).limit(1):{data:[]}
   const {data:prods}=await db.from('pedido_productos').select('*').eq('pedido_id',r.pedido_id).order('orden')
   const {data:fotos}=await db.from('reclamaciones_fotos').select('*').eq('reclamacion_id',id)
 
@@ -9870,7 +9986,8 @@ async function generarPDFReclamacion(id){
     '.footer{margin-top:30px;padding-top:12px;border-top:1px solid #e0e0dc;font-size:10px;color:#9d9d98;display:flex;justify-content:space-between}'+
     '@media print{body{padding:20px 30px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'+
     '<div class="header"><img src="data:image/png;base64,'+LOGO_B64+'" alt="Naturfarms">'+
-    '<div style="text-align:center"><h1 style="font-size:20px;font-weight:700;color:#2d7a3a">RECLAMACIÓN</h1>'+
+    '<div style="text-align:center"><h1 style="font-size:20px;font-weight:700;color:#2d7a3a">'+(aTransp?'RECLAMACIÓN AL TRANSPORTISTA':'RECLAMACIÓN')+'</h1>'+
+    (aTransp&&tr?'<div style="font-size:14px;font-weight:700;margin-top:4px">'+tr.nombre+'</div>':'')+
     '<div style="font-size:12px;color:#6b6b67;margin-top:4px">'+fmt(r.fecha)+(r.registrado_por?' · Registrada por '+r.registrado_por:'')+'</div></div>'+
     '<div class="gravedad-badge">Gravedad: '+gravLabel+'</div></div>'+
 
@@ -9878,7 +9995,11 @@ async function generarPDFReclamacion(id){
     '<div class="datos-grid">'+
     '<div class="dato"><div class="lbl">Nº de pedido</div><div class="val">'+(r.numero_pedido_erp||'—')+'</div></div>'+
     '<div class="dato"><div class="lbl">Nº albarán</div><div class="val">'+(r.albaran_proveedor||'—')+'</div></div>'+
-    '<div class="dato"><div class="lbl">Proveedor</div><div class="val">'+(p?.proveedor||'—')+'</div></div>'+
+    (aTransp?'<div class="dato"><div class="lbl">Transportista</div><div class="val">'+(tr?.nombre||'—')+'</div></div>'+
+      '<div class="dato"><div class="lbl">Destino de la mercancía</div><div class="val">'+(p?.destino_mercancia||p?.destinatario||'—')+'</div></div>'+
+      '<div class="dato"><div class="lbl">Nº CMR</div><div class="val">'+(cmrs?.[0]?.numero||'—')+'</div></div>'+
+      (cmrs?.[0]?.datos?.matricula?'<div class="dato"><div class="lbl">Matrícula</div><div class="val">'+cmrs[0].datos.matricula+'</div></div>':'')
+     :'<div class="dato"><div class="lbl">Proveedor</div><div class="val">'+(p?.proveedor||'—')+'</div></div>')+
     '<div class="dato"><div class="lbl">Fecha de salida</div><div class="val">'+fmt(p?.fecha_recogida)+'</div></div>'+
     '<div class="dato"><div class="lbl">Lote</div><div class="val">'+(p?.lote||'—')+'</div></div>'+
     '<div class="dato"><div class="lbl">Palets totales</div><div class="val">'+(p?.palets||'—')+'</div></div>'+
