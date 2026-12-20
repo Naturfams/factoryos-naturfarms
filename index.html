@@ -225,7 +225,7 @@ tr:hover td{background:var(--bg)}
 .cl-tabla .cl-trunc a{color:inherit;text-decoration:none}
 .cl-tabla .cl-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px}
 .cl-tabla .cl-movil{display:none}
-@media(max-width:900px){.cl-tabla .cl-col-con{display:none}.dash-plan-grid{grid-template-columns:1fr!important}.dash-plan-grid>div:last-child{order:-1}}
+@media(max-width:900px){.cl-tabla .cl-col-con{display:none}.dash-plan-grid{grid-template-columns:1fr!important}.ag-grid{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:640px){.cl-tabla{table-layout:auto}.cl-tabla col{width:auto!important}.cl-tabla .cl-col-env,.cl-tabla .cl-col-dir{display:none}.cl-tabla .cl-movil{display:block;margin-top:4px;font-size:12px}.cl-tabla .cl-movil a{color:var(--accent);text-decoration:none}.cl-tabla td:last-child{width:84px}}
 </style>
 </head>
@@ -341,8 +341,6 @@ tr:hover td{background:var(--bg)}
         </div>
       </div>
 
-      <!-- BLOQUE COMERCIAL: Mi plan de hoy (mismo recuadro que en Mis clientes) -->
-      <div class="card" id="dash-comercial" style="margin-bottom:16px;display:none"></div>
 
       <!-- BLOQUE 2: ESTADÍSTICA SEMANAL -->
       <div class="card" style="margin-bottom:16px">
@@ -840,7 +838,7 @@ tr:hover td{background:var(--bg)}
 
       <div class="metrics dash-metrics-grid" id="mc-kpis" style="grid-template-columns:repeat(5,1fr)"><div class="loading"><i class="ti ti-loader ti-spin"></i></div></div>
 
-      <!-- Mi plan de hoy + agenda (mismo recuadro que en el Resumen) -->
+      <!-- Agenda de tareas + recomendaciones -->
       <div class="card" id="mc-plan-card" style="margin-bottom:14px"></div>
 
       <div class="card" id="mc-nuevos-card" style="margin-bottom:14px;display:none">
@@ -2805,22 +2803,24 @@ function mcPlanDeHoy(filas){
   })
   return hoy.sort((a,b)=>a.prio-b.prio||(b.f.pend?.dias||0)-(a.f.pend?.dias||0)||(b.f.diasSinPedir||0)-(a.f.diasSinPedir||0)||(b.f.diasSinContacto??999)-(a.f.diasSinContacto??999))
 }
-// Estructura del recuadro (igual en el Resumen y en Mis clientes)
+// Estructura del recuadro "Agenda de tareas" (Mis clientes)
 function planEstructura(box,pre,enlaceMC){
-  box.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">'+
-      '<div class="card-title" style="margin:0"><i class="ti ti-checklist"></i>Mi plan de hoy <span id="'+pre+'-quien" style="font-weight:400;color:var(--text2)"></span></div>'+
-      '<div id="'+pre+'-chips" style="display:flex;gap:6px;flex-wrap:wrap"></div>'+
-      '<div style="margin-left:auto;display:flex;gap:6px">'+
+  const tit=t=>'<div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px;display:flex;align-items:center;gap:6px">'+t+'</div>'
+  box.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+      '<div class="card-title" style="margin:0"><i class="ti ti-calendar-check"></i>Agenda de tareas <span id="'+pre+'-quien" style="font-weight:400;color:var(--text2)"></span></div>'+
+      '<div id="'+pre+'-chips" style="display:flex;gap:5px;flex-wrap:wrap"></div>'+
+      '<div style="margin-left:auto;display:flex;gap:8px;align-items:center">'+
+        '<div id="'+pre+'-progreso" style="display:flex;align-items:center;gap:6px"></div>'+
         '<button class="btn btn-primary btn-sm" onclick="ttAbrir(null,\''+pre+'\')"><i class="ti ti-plus"></i>Nueva tarea</button>'+
         (enlaceMC?'<button class="btn btn-sm" onclick="showPage(\'mis-clientes\',document.getElementById(\'nav-mis-clientes\'))">Mis clientes<i class="ti ti-arrow-right"></i></button>':'')+
       '</div></div>'+
-    '<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:18px" class="dash-plan-grid">'+
-      '<div><div id="'+pre+'-plan"><div class="loading"><i class="ti ti-loader ti-spin"></i></div></div></div>'+
-      '<div><div style="background:var(--bg3);border-radius:10px;padding:12px" id="'+pre+'-progreso"></div>'+
-        '<div id="'+pre+'-tareas-aviso"></div>'+
-        '<div id="'+pre+'-prox"></div>'+
-        '<div style="font-size:11px;color:var(--text3);margin-top:10px;line-height:1.5">Orden: atrasados → para hoy → no cargan → se retrasan → seguimiento (más de '+MC_DIAS_SEGUIMIENTO+' días sin hablar). Con <strong>Nueva tarea</strong> apuntas cualquier otra cosa: llamar a un proveedor, preparar una oferta, una visita…</div>'+
-      '</div></div>'
+    '<div id="'+pre+'-tareas-aviso"></div>'+
+    '<div class="ag-grid" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px">'+
+      '<div>'+tit('<i class="ti ti-list-check"></i>Para hoy')+'<div id="'+pre+'-plan"><div class="loading"><i class="ti ti-loader ti-spin"></i></div></div><div id="'+pre+'-prox"></div></div>'+
+      '<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px">'+
+        tit('<i class="ti ti-bulb"></i>Recomendaciones <span title="Clientes que no cargan, que se retrasan sobre lo habitual o con los que hace más de '+MC_DIAS_SEGUIMIENTO+' días que no se habla" style="cursor:help;font-weight:400;text-transform:none;letter-spacing:0"><i class="ti ti-info-circle"></i></span>')+
+        '<div id="'+pre+'-recom"></div></div>'+
+    '</div>'
 }
 // Contexto de cada recuadro: para quién es y sus clientes (para el formulario de tareas)
 const _planCtx={}
@@ -2848,11 +2848,12 @@ function planPintar(pre,ctx){
   const propio=usuario?.id===currentPerfil.id
   const obj=mcObjetivo(),pct=Math.min(100,Math.round(nHechos/obj*100))
   document.getElementById(pre+'-progreso').innerHTML=
-    '<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:22px;font-weight:800;color:'+(nHechos>=obj?'var(--green-text)':'var(--text)')+'">'+nHechos+'</span><span style="font-size:13px;color:var(--text2)">de '+obj+' hechos hoy</span>'+
-    (propio?'<a href="#" onclick="event.preventDefault();mcCambiarObjetivo()" style="font-size:11px;color:var(--text3);margin-left:auto">cambiar objetivo</a>':'')+'</div>'+
-    '<div style="height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:6px"><div style="height:100%;width:'+pct+'%;background:'+(nHechos>=obj?'var(--green)':'var(--accent)')+';transition:width .4s"></div></div>'+
-    (nHechos>=obj?'<div style="font-size:12px;color:var(--green-text);margin-top:4px">¡Objetivo del día cumplido! 🎉</div>':'')
-  document.getElementById(pre+'-tareas-aviso').innerHTML=tareasOk?'':'<div style="font-size:11.5px;color:var(--orange-text);margin-top:8px"><i class="ti ti-alert-triangle"></i> Para apuntar tareas propias falta ejecutar en Supabase el SQL de la agenda de tareas.</div>'
+    '<div title="Contactos y tareas hechos hoy · objetivo '+obj+'" style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);white-space:nowrap">'+
+      '<strong style="color:'+(nHechos>=obj?'var(--green-text)':'var(--text)')+'">'+nHechos+'/'+obj+'</strong> hechos'+
+      '<div style="width:70px;height:6px;background:var(--bg3);border-radius:99px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:'+(nHechos>=obj?'var(--green)':'var(--accent)')+'"></div></div>'+
+      (propio?'<a href="#" onclick="event.preventDefault();mcCambiarObjetivo()" title="Cambiar objetivo" style="color:var(--text3)"><i class="ti ti-adjustments-horizontal"></i></a>':'')+
+    '</div>'
+  document.getElementById(pre+'-tareas-aviso').innerHTML=tareasOk?'':'<div style="font-size:11.5px;color:var(--orange-text);margin:0 0 8px"><i class="ti ti-alert-triangle"></i> Para apuntar tareas propias falta ejecutar en Supabase el SQL de la agenda de tareas.</div>'
   // Lista del día: clientes + tareas propias
   const plan=mcPlanDeHoy(filas).map(x=>({...x,clave:x.prio*10}))
   const cliNom={};filas.forEach(f=>cliNom[f.c.id]=f.c)
@@ -2867,43 +2868,53 @@ function planPintar(pre,ctx){
     if(c.telefono)return '<a href="tel:'+enc(c.telefono)+'" style="color:var(--accent)"><i class="ti ti-phone"></i> '+enc(c.telefono)+'</a>'
     if(c.email)return '<a href="mailto:'+enc(c.email)+'" style="color:var(--accent)"><i class="ti ti-mail"></i> '+enc(c.email)+'</a>'
     return '<span style="color:var(--orange-text)">sin teléfono ni email</span>'}
-  const num=i=>'<div style="width:22px;height:22px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text2);flex-shrink:0">'+(i+1)+'</div>'
-  const filaPlan=(x,i)=>{
-    if(x.tarea){const t=x.tarea,c=t.cliente_id?cliNom[t.cliente_id]:null,[ico,txt]=TT_TIPO[t.tipo]||TT_TIPO.tarea
-      return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);flex-wrap:wrap">'+num(i)+
-        '<div style="flex:1;min-width:180px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="badge '+x.cls+'" style="font-size:10px">'+x.tag+'</span><span class="badge b-ext" style="font-size:10px"><i class="ti '+ico+'"></i>'+txt+'</span><strong style="font-size:13px">'+enc(t.titulo)+'</strong></div>'+
-        (c||t.notas?'<div style="font-size:11.5px;color:var(--text2);margin-top:2px">'+(c?'<span style="cursor:pointer;font-weight:600" data-id="'+c.id+'" onclick="verFichaCliente(this.dataset.id)">'+enc(c.nombre)+'</span> · '+enlace(c,t.tipo):'')+(t.notas?(c?'<br>':'')+enc(t.notas):'')+'</div>':'')+'</div>'+
-        '<div style="display:flex;gap:4px"><button class="btn btn-sm btn-success" data-id="'+t.id+'" onclick="ttHecha(this.dataset.id)"><i class="ti ti-check"></i>Hecho</button>'+
-        '<button class="btn btn-sm" data-id="'+t.id+'" data-pre="'+pre+'" onclick="ttAbrir(this.dataset.id,this.dataset.pre)" title="Cambiar o pasar a otro día"><i class="ti ti-edit"></i></button></div></div>'}
-    const f=x.f
-    return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);flex-wrap:wrap">'+num(i)+
-      '<div style="flex:1;min-width:180px">'+
-        '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="badge '+x.cls+'" style="font-size:10px">'+x.tag+'</span><strong style="font-size:13px;cursor:pointer" data-id="'+f.c.id+'" onclick="verFichaCliente(this.dataset.id)">'+enc(f.c.nombre)+'</strong>'+(f.esProspecto?'<span class="badge b-warn" style="font-size:9.5px">Nuevo</span>':'')+'</div>'+
-        '<div style="font-size:11.5px;color:var(--text2);margin-top:2px">'+enc(x.motivo)+'</div>'+
-        '<div style="font-size:11.5px;margin-top:2px">'+enlace(f.c,x.tipo)+(f.ultimoContacto?' <span style="color:var(--text3)">· último contacto '+fmt(f.ultimoContacto.fecha)+'</span>':'')+'</div>'+
-      '</div>'+
-      '<div style="display:flex;gap:4px"><button class="btn btn-sm btn-success" data-id="'+f.c.id+'" onclick="abrirInteraccionMC(this.dataset.id)" title="Registrar lo hablado"><i class="ti ti-check"></i>Hecho</button>'+
-      '<button class="btn btn-sm" data-id="'+f.c.id+'" onclick="abrirPendienteMC(this.dataset.id)" title="Dejarlo para otro día"><i class="ti ti-calendar-time"></i></button></div></div>'}
-  const MAX=_planTodo[pre]?999:12
-  document.getElementById(pre+'-plan').innerHTML=plan.length?
-    plan.slice(0,MAX).map(filaPlan).join('')+(plan.length>MAX?'<div style="text-align:center;margin-top:8px"><button class="btn btn-sm" onclick="_planTodo[\''+pre+'\']=true;planRepintar(\''+pre+'\')">Ver las '+plan.length+' tareas</button></div>':''):
-    '<div class="empty" style="padding:16px">'+(nHechos?'Has terminado todo lo de hoy 👍':'No tienes nada urgente hoy. Buen momento para llamar a clientes nuevos o enviar la oferta semanal.')+'</div>'
+  // Filas compactas: una línea por tarea (en el móvil se parte en dos)
+  const ib=(cls,attrs,ico,tit)=>'<button class="btn btn-sm '+cls+'" style="padding:3px 7px;min-height:0" '+attrs+' title="'+tit+'"><i class="ti '+ico+'"></i></button>'
+  const cont=(c,t)=>{if(!c)return ''
+    if((t==='email'||t==='oferta')&&c.email)return '<a href="mailto:'+enc(c.email)+'" title="'+enc(c.email)+'" class="btn btn-sm" style="padding:3px 7px;min-height:0"><i class="ti ti-mail"></i></a>'
+    if(t==='whatsapp'&&c.telefono)return '<a href="https://wa.me/'+c.telefono.replace(/[^\d]/g,'')+'" target="_blank" title="'+enc(c.telefono)+'" class="btn btn-sm" style="padding:3px 7px;min-height:0"><i class="ti ti-brand-whatsapp"></i></a>'
+    if(c.telefono)return '<a href="tel:'+enc(c.telefono)+'" title="'+enc(c.telefono)+'" class="btn btn-sm" style="padding:3px 7px;min-height:0"><i class="ti ti-phone"></i></a>'
+    if(c.email)return '<a href="mailto:'+enc(c.email)+'" title="'+enc(c.email)+'" class="btn btn-sm" style="padding:3px 7px;min-height:0"><i class="ti ti-mail"></i></a>'
+    return ''}
+  const fila=(badge,nombre,detalle,botones)=>'<div class="ag-fila" style="display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid var(--border);min-width:0">'+
+    badge+'<div style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px">'+nombre+(detalle?' <span style="color:var(--text3);font-size:11.5px">· '+detalle+'</span>':'')+'</div>'+
+    '<div style="display:flex;gap:3px;flex-shrink:0">'+botones+'</div></div>'
+  const filaTarea=x=>{const t=x.tarea,c=t.cliente_id?cliNom[t.cliente_id]:null,[ico,txt]=TT_TIPO[t.tipo]||TT_TIPO.tarea
+    return fila('<span class="badge '+x.cls+'" style="font-size:10px;flex-shrink:0"><i class="ti '+ico+'" title="'+txt+'"></i>'+x.tag+'</span>',
+      '<strong>'+enc(t.titulo)+'</strong>'+(c?' <span style="cursor:pointer;color:var(--text2)" data-id="'+c.id+'" onclick="verFichaCliente(this.dataset.id)">'+enc(c.nombre)+'</span>':''),
+      t.notas?enc(t.notas):'',
+      cont(c,t.tipo)+ib('btn-success','data-id="'+t.id+'" onclick="ttHecha(this.dataset.id)"','ti-check','Hecho')+ib('','data-id="'+t.id+'" data-pre="'+pre+'" onclick="ttAbrir(this.dataset.id,this.dataset.pre)"','ti-edit','Cambiar o pasar a otro día'))}
+  const filaCli=x=>{const f=x.f
+    return fila('<span class="badge '+x.cls+'" style="font-size:10px;flex-shrink:0">'+x.tag+'</span>',
+      '<strong style="cursor:pointer" data-id="'+f.c.id+'" onclick="verFichaCliente(this.dataset.id)">'+enc(f.c.nombre)+'</strong>'+(f.esProspecto?' <span class="badge b-warn" style="font-size:9.5px">Nuevo</span>':''),
+      enc(x.motivo),
+      cont(f.c,x.tipo)+ib('btn-success','data-id="'+f.c.id+'" onclick="abrirInteraccionMC(this.dataset.id)"','ti-check','Hecho: registrar lo hablado')+ib('','data-id="'+f.c.id+'" onclick="abrirPendienteMC(this.dataset.id)"','ti-calendar-time','Dejarlo para otro día'))}
+  const pinta=x=>x.tarea?filaTarea(x):filaCli(x)
+  // Agenda (atrasados y para hoy) y recomendaciones (no cargan, se retrasan, seguimiento)
+  const agenda=plan.filter(x=>x.prio<=2),recom=plan.filter(x=>x.prio>=3)
+  const verMas=(lista,clave,max)=>lista.length>max&&!_planTodo[pre+clave]?'<div style="text-align:center;margin-top:6px"><button class="btn btn-sm" onclick="_planTodo[\''+pre+clave+'\']=true;planRepintar(\''+pre+'\')">Ver las '+lista.length+'</button></div>':''
+  const MAXA=_planTodo[pre+'a']?999:8,MAXR=_planTodo[pre+'r']?999:6
+  document.getElementById(pre+'-plan').innerHTML=agenda.length?agenda.slice(0,MAXA).map(pinta).join('')+verMas(agenda,'a',8):
+    '<div style="font-size:12.5px;color:var(--text3);padding:8px 0">'+(nHechos?'Has terminado todo lo de hoy 👍':'Nada apuntado para hoy. Mira las recomendaciones o añade una tarea.')+'</div>'
+  document.getElementById(pre+'-recom').innerHTML=recom.length?recom.slice(0,MAXR).map(pinta).join('')+verMas(recom,'r',6):
+    '<div style="font-size:12.5px;color:var(--text3);padding:8px 0">Sin recomendaciones: todos tus clientes están al día 👍</div>'
   // Próximos 7 días: pendientes de clientes + tareas
   const prox=[...filas.filter(f=>f.pend&&f.pend.dias<0&&f.pend.dias>=-7).map(f=>({fecha:f.pend.fecha,html:mcBadgePendiente(f.pend,true)+' <span style="cursor:pointer" data-id="'+f.c.id+'" onclick="verFichaCliente(this.dataset.id)">'+enc(f.c.nombre)+'</span>'+(f.pend.nota?' <span style="color:var(--text3)">· '+enc(f.pend.nota)+'</span>':'')})),
     ...(tareas||[]).filter(t=>t.fecha>hoyStr).map(t=>{const [ico]=TT_TIPO[t.tipo]||TT_TIPO.tarea;const c=t.cliente_id?cliNom[t.cliente_id]:null
       return {fecha:t.fecha+(t.hora||''),html:'<span class="badge b-ext" style="font-size:10px"><i class="ti '+ico+'"></i>'+new Date(t.fecha+'T12:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric'})+(t.hora?' '+t.hora.slice(0,5):'')+'</span> <span style="cursor:pointer" data-id="'+t.id+'" data-pre="'+pre+'" onclick="ttAbrir(this.dataset.id,this.dataset.pre)">'+enc(t.titulo)+'</span>'+(c?' <span style="color:var(--text3)">· '+enc(c.nombre)+'</span>':'')}})]
     .sort((a,b)=>a.fecha.localeCompare(b.fecha))
-  document.getElementById(pre+'-prox').innerHTML=prox.length?'<div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 4px">Próximos 7 días</div>'+
-    prox.map(x=>'<div style="font-size:12px;padding:3px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+x.html+'</div>').join(''):''
+  document.getElementById(pre+'-prox').innerHTML=prox.length?'<details style="margin-top:8px"><summary style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;cursor:pointer">Próximos 7 días ('+prox.length+')</summary>'+
+    prox.map(x=>'<div style="font-size:12px;padding:3px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+x.html+'</div>').join('')+'</details>':''
   const n=p=>plan.filter(x=>x.prio===p).length
   const chip=(v,txt,cls)=>v?'<span class="badge '+cls+'">'+v+' '+txt+'</span>':''
-  document.getElementById(pre+'-chips').innerHTML=chip(n(1),'atrasado'+(n(1)>1?'s':''),'b-low')+chip(n(2),'para hoy','b-pending')+chip(n(3)+n(4),'no cargan / se retrasan','b-warn')+chip(n(5),'seguimiento','b-ext')
+  document.getElementById(pre+'-chips').innerHTML=chip(n(1),'atrasado'+(n(1)>1?'s':''),'b-low')+chip(n(2),'para hoy','b-pending')+chip(n(3)+n(4)+n(5),'recomendada'+(n(3)+n(4)+n(5)>1?'s':''),'b-ext')
   _planCtx[pre].ultimo=ctx
 }
 function planRepintar(pre){const c=_planCtx[pre]?.ultimo;if(c)planPintar(pre,c)}
 
 // Resumen
 async function dashComercialRender(){
+  // "Mi plan de hoy" ya no se muestra en el Resumen: está solo en Mis clientes
   const card=document.getElementById('dash-comercial');if(!card)return
   if(!currentPerfil||!mcEsComercial(currentPerfil)){card.style.display='none';return}
   card.style.display=''
@@ -4742,7 +4753,7 @@ function renderRegistroVisitas(){
 // ══ Versión de la app y actualización automática ══
 // La app instalada en el móvil se queda abierta en segundo plano y no vuelve a cargar la página:
 // al volver a ella (o cada 30 min) se comprueba si hay una versión nueva subida a GitHub y se recarga sola.
-const APP_VERSION='2026.12.18-2'
+const APP_VERSION='2026.12.20-2'
 async function appBuscarVersion(manual){
   try{
     const r=await fetch('./index.html?v='+Date.now(),{cache:'no-store'})
