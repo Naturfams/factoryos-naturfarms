@@ -286,6 +286,7 @@ tr:hover td{background:var(--bg)}
     <div class="sidebar-footer">
       <button class="btn btn-primary" id="btn-instalar" style="width:100%;justify-content:center;margin-bottom:8px;display:none" onclick="appInstalar()"><i class="ti ti-device-mobile-down"></i>Instalar app en el móvil</button>
       <button class="btn" style="width:100%;justify-content:center" onclick="doLogout()"><i class="ti ti-logout"></i>Cerrar sesión</button>
+      <div id="app-version" onclick="appBuscarVersion(true)" title="Pulsa para buscar actualizaciones" style="text-align:center;font-size:10.5px;color:var(--text3);margin-top:8px;cursor:pointer"></div>
     </div>
   </aside>
 
@@ -4738,6 +4739,155 @@ function renderRegistroVisitas(){
     '</tbody></table>':'<div class="empty">Sin visitas registradas todavía</div>'
 }
 
+// ══ Versión de la app y actualización automática ══
+// La app instalada en el móvil se queda abierta en segundo plano y no vuelve a cargar la página:
+// al volver a ella (o cada 30 min) se comprueba si hay una versión nueva subida a GitHub y se recarga sola.
+const APP_VERSION='2026.12.18-2'
+async function appBuscarVersion(manual){
+  try{
+    const r=await fetch('./index.html?v='+Date.now(),{cache:'no-store'})
+    if(!r.ok)throw new Error(r.status)
+    const m=(await r.text()).match(/const APP_VERSION='([^']+)'/)
+    if(m&&m[1]!==APP_VERSION){
+      toast('Hay una versión nueva de la app. Actualizando…')
+      try{const regs=await navigator.serviceWorker?.getRegistrations();await Promise.all((regs||[]).map(g=>g.update()))}catch(e){}
+      setTimeout(()=>location.reload(),900)
+    }else if(manual)toast('La app está actualizada (versión '+APP_VERSION+')')
+  }catch(e){if(manual)toast('No se pudo comprobar si hay versión nueva','err')}
+}
+(function(){
+  const v=document.getElementById('app-version');if(v)v.textContent='Versión '+APP_VERSION
+  if(location.protocol!=='https:')return
+  let ultima=Date.now()
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-ultima>60000){ultima=Date.now();appBuscarVersion()}})
+  setInterval(()=>{if(document.visibilityState==='visible'){ultima=Date.now();appBuscarVersion()}},30*60000)
+})()
+
+// ══ Informes ══
+// En el ordenador: se abren en una ventana para imprimir o guardar como PDF (como siempre).
+// En el móvil: se genera un PDF de verdad, se descarga y se puede compartir por WhatsApp, correo…
+function esMovil(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent))}
+function esIOS(){return /iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent))}
+let _pdfLibs=null
+function cargarLibsPDF(){
+  if(_pdfLibs)return _pdfLibs
+  const js=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=()=>ko(new Error('No se pudo cargar el generador de PDF (¿sin conexión?)'));document.head.appendChild(t)})
+  _pdfLibs=Promise.all([
+    window.html2canvas?null:js('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),
+    window.jspdf?null:js('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')
+  ]).catch(e=>{_pdfLibs=null;throw e})
+  return _pdfLibs
+}
+function abrirInformeImprimir(html){
+  const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}))
+  const w=window.open(url,'_blank')
+  if(w)w.onload=()=>{setTimeout(()=>{w.print();URL.revokeObjectURL(url)},400)}
+  else toast('Permite las ventanas emergentes para ver el informe','err')
+}
+let _informeEnCurso=false
+async function abrirInforme(html,nombre,forzarPDF){
+  if(!esMovil()&&!forzarPDF){abrirInformeImprimir(html);return}
+  if(_informeEnCurso)return
+  _informeEnCurso=true
+  const nom=(String(nombre||'Informe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w.-]+/g,'_').replace(/_+$/,'')||'Informe')+'.pdf'
+  toast('Generando PDF…')
+  try{
+    const blob=await htmlAPdf(html)
+    informeListo(blob,nom,html)
+  }catch(e){
+    console.error('PDF',e)
+    toast('No se pudo generar el PDF: '+(e.message||e)+'. Se abre para imprimir.','err')
+    abrirInformeImprimir(html)
+  }finally{_informeEnCurso=false}
+}
+async function htmlAPdf(html){
+  await cargarLibsPDF()
+  const land=/size:\s*A4\s+landscape/i.test(html)
+  const W=land?1123:794, pxmm=W/(land?297:210), margen=8*pxmm
+  const pageH=Math.floor((land?210:297)*pxmm-2*margen)
+  const fr=document.createElement('iframe')
+  fr.setAttribute('aria-hidden','true')
+  fr.style.cssText='position:fixed;left:-20000px;top:0;width:'+W+'px;height:1200px;border:0;background:#fff'
+  document.body.appendChild(fr)
+  try{
+    const d=fr.contentDocument
+    d.open();d.write(html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/@media print\s*\{/g,'@media all{'));d.close()
+    d.documentElement.style.background='#fff'
+    await Promise.all([...d.images].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r;setTimeout(r,8000)})))
+    if(d.fonts?.ready)await d.fonts.ready
+    await new Promise(r=>setTimeout(r,120))
+    fr.style.height=Math.ceil(d.documentElement.scrollHeight)+'px'
+    // Altura real del contenido (sin el hueco final), para no generar una página en blanco al final
+    let fondo=0;d.body.querySelectorAll('*').forEach(el=>{const r=el.getBoundingClientRect();if(r.height&&r.bottom>fondo)fondo=r.bottom})
+    const padB=parseFloat(d.defaultView.getComputedStyle(d.body).paddingBottom)||0
+    const totalH=Math.ceil(Math.min(d.documentElement.scrollHeight,fondo+Math.min(padB,30)+4))
+    // Dónde se puede cortar la página sin partir filas, imágenes ni bloques
+    const atom=[],forz=[]
+    d.body.querySelectorAll('*').forEach(el=>{
+      const cs=d.defaultView.getComputedStyle(el)
+      if(cs.display==='none')return
+      const r=el.getBoundingClientRect();if(!r.height)return
+      if(cs.breakBefore==='page'||cs.pageBreakBefore==='always')forz.push(r.top)
+      if(cs.breakAfter==='page'||cs.pageBreakAfter==='always')forz.push(r.bottom)
+      const evitar=cs.breakInside==='avoid'||cs.pageBreakInside==='avoid'
+      if((el.children.length===0||evitar||/^(TR|IMG|SVG|CANVAS|H1|H2|H3|H4|P|LI)$/i.test(el.tagName))&&r.height<pageH*0.85)atom.push([r.top,r.bottom])
+    })
+    forz.sort((a,b)=>a-b)
+    const cortes=[0];let y=0
+    while(y<totalH-4&&cortes.length<200){
+      const lim=y+pageH
+      const f=forz.find(v=>v>y+20&&v<=lim)
+      if(f!==undefined){cortes.push(f);y=f;continue}
+      if(lim>=totalH){cortes.push(totalH);break}
+      let c=lim
+      for(let k=0;k<300;k++){const b=atom.find(a=>a[0]<c-0.5&&a[1]>c+0.5);if(!b)break;c=b[0]}
+      if(c<y+pageH*0.3)c=lim
+      cortes.push(c);y=c
+    }
+    const {jsPDF}=window.jspdf
+    const pdf=new jsPDF({orientation:land?'l':'p',unit:'mm',format:'a4',compress:true})
+    const pw=land?297:210
+    for(let i=1;i<cortes.length;i++){
+      const y0=Math.floor(cortes[i-1]),h=Math.ceil(cortes[i]-y0)
+      if(h<12)continue
+      const cv=await html2canvas(d.documentElement,{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false,
+        x:0,y:y0,width:W,height:h,windowWidth:W,windowHeight:totalH,scrollX:0,scrollY:0})
+      if(i>1)pdf.addPage()
+      pdf.addImage(cv.toDataURL('image/jpeg',0.9),'JPEG',0,margen/pxmm,pw,h/pxmm)
+    }
+    return pdf.output('blob')
+  }finally{fr.remove()}
+}
+function descargarArchivo(blob,nom){
+  const url=URL.createObjectURL(blob)
+  const a=document.createElement('a');a.href=url;a.download=nom;document.body.appendChild(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+function informeListo(blob,nom,html){
+  const file=new File([blob],nom,{type:'application/pdf'})
+  const puedeCompartir=!!(navigator.canShare&&navigator.canShare({files:[file]}))
+  // En Android se descarga solo; en iPhone se ofrece "Compartir / Guardar en Archivos" (descargar ahí saca de la app)
+  if(!esIOS())descargarArchivo(blob,nom)
+  let m=document.getElementById('modal-informe-pdf')
+  if(!m){m=document.createElement('div');m.className='modal-bg';m.id='modal-informe-pdf';document.body.appendChild(m)}
+  m.innerHTML='<div class="modal" style="max-width:420px">'+
+    '<h3>PDF listo <button class="close-btn" onclick="closeModal(\'modal-informe-pdf\')">×</button></h3>'+
+    '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:14px">'+
+      '<i class="ti ti-file-type-pdf" style="font-size:28px;color:#c0392b"></i><div style="min-width:0"><div style="font-weight:600;font-size:13px;word-break:break-all">'+tpEsc(nom)+'</div>'+
+      '<div style="font-size:11.5px;color:var(--text3)">'+(blob.size/1024).toFixed(0)+' KB'+(esIOS()?'':' · descargado en tu móvil')+'</div></div></div>'+
+    '<div style="display:flex;flex-direction:column;gap:8px">'+
+      (puedeCompartir?'<button class="btn btn-primary" id="ipdf-compartir" style="justify-content:center;min-height:46px"><i class="ti ti-share"></i>Enviar por WhatsApp, correo…</button>':'')+
+      '<button class="btn" id="ipdf-descargar" style="justify-content:center;min-height:44px"><i class="ti ti-download"></i>'+(esIOS()?'Abrir / guardar PDF':'Descargar otra vez')+'</button>'+
+      '<button class="btn" id="ipdf-ver" style="justify-content:center;min-height:44px"><i class="ti ti-printer"></i>Ver para imprimir</button>'+
+    '</div></div>'
+  m.querySelector('#ipdf-compartir')?.addEventListener('click',async()=>{
+    try{await navigator.share({files:[file],title:nom.replace(/\.pdf$/,'')})}
+    catch(e){if(e.name!=='AbortError')toast('No se pudo compartir: '+e.message,'err')}
+  })
+  m.querySelector('#ipdf-descargar').addEventListener('click',()=>descargarArchivo(blob,nom))
+  m.querySelector('#ipdf-ver').addEventListener('click',()=>{closeModal('modal-informe-pdf');abrirInformeImprimir(html)})
+  openModal('modal-informe-pdf')
+}
 async function imprimirInformeFeria(){
   const filas=_rvFilas()
   if(!filas.length){toast('No hay visitas registradas todavía','err');return}
@@ -4786,10 +4936,7 @@ async function imprimirInformeFeria(){
     '<span>Naturfarms Organic · Feria FruitAttraction</span><span>Generado el '+new Date().toLocaleString('es-ES')+'</span></div>'+
     '</body></html>'
 
-  const blob=new Blob([html],{type:'text/html;charset=utf-8'})
-  const url=URL.createObjectURL(blob)
-  const w=window.open(url,'_blank')
-  if(w)w.onload=()=>{setTimeout(()=>{w.print();URL.revokeObjectURL(url)},400)}
+  abrirInforme(html,'Informe_feria_'+new Date().toLocaleDateString('sv-SE'))
 }
 
 // ── CMR (carta de porte internacional) ───────────────────────
@@ -5038,11 +5185,7 @@ function cmrImprimirDoc(c){
     '.v{font-size:11px;line-height:1.35}table.m{width:100%;border-collapse:collapse;margin-bottom:5px}table.m th{font-size:8.5px;text-align:left;background:#f1f1ee;border:1px solid #9a9a96;padding:3px 5px;vertical-align:bottom}'+
     'table.m td{border:1px solid #9a9a96;padding:4px 5px;font-size:11px}td.r{text-align:right}tr.tot td{font-weight:700;background:#f7f7f4}'+
     '</style></head><body>'+ejemplares.map(hoja).join('')+'</body></html>'
-  const blob=new Blob([html],{type:'text/html;charset=utf-8'})
-  const url=URL.createObjectURL(blob)
-  const w=window.open(url,'_blank')
-  if(w)w.onload=()=>{setTimeout(()=>{w.print();URL.revokeObjectURL(url)},400)}
-  else toast('Permite las ventanas emergentes para imprimir el CMR','err')
+  abrirInforme(html,'CMR_'+(c.numero||''))
 }
 
 // ── VISITA AL STAND (sin cita previa) ────────────────────────
@@ -7923,10 +8066,7 @@ async function generarPDF(controlId){
   </div>
   </body></html>`
   // Abrir en nueva ventana e imprimir
-  const blob=new Blob([pdfHtml],{type:'text/html;charset=utf-8'})
-  const url=URL.createObjectURL(blob)
-  const w=window.open(url,'_blank')
-  w.onload=()=>{setTimeout(()=>{w.print();URL.revokeObjectURL(url)},400)}
+  abrirInforme(pdfHtml,'Control_calidad_'+(p.referencia||''))
 }
 async function imprimirTransportes(fechaParam){
   const hoy=fechaParam||new Date().toISOString().split('T')[0]
@@ -8022,10 +8162,7 @@ async function imprimirTransportes(fechaParam){
     '<span>Generado el '+new Date().toLocaleString('es-ES')+'</span></div>'+
     '</body></html>'
 
-  const blob=new Blob([transHtml],{type:'text/html;charset=utf-8'})
-  const url=URL.createObjectURL(blob)
-  const w=window.open(url,'_blank')
-  if(w)w.onload=()=>{setTimeout(()=>{w.print();URL.revokeObjectURL(url)},400)}
+  abrirInforme(transHtml,'Transportes_'+(fechaParam||new Date().toLocaleDateString('sv-SE')))
 }
 
 async function imprimirPedidosHoy(fechaParam){
@@ -8111,10 +8248,7 @@ async function imprimirPedidosHoy(fechaParam){
     '<span>Generado el '+new Date().toLocaleString('es-ES')+'</span></div>'+
     '</body></html>'
 
-  const blob=new Blob([pedHtml],{type:'text/html;charset=utf-8'})
-  const url=URL.createObjectURL(blob)
-  const w=window.open(url,'_blank')
-  if(w)w.onload=()=>{setTimeout(()=>{w.print();URL.revokeObjectURL(url)},400)}
+  abrirInforme(pedHtml,'Pedidos_'+(fechaParam||new Date().toLocaleDateString('sv-SE')))
 }
 
 async function eliminarStock(id,nombre){
@@ -8477,10 +8611,7 @@ async function generarPDFPartida(id){
     '<div class="footer"><span>Naturfarms Organic · Informe de Partida de Entrada</span><span>Generado el '+new Date().toLocaleString('es-ES')+'</span></div>'+
     '</body></html>'
 
-  const blob=new Blob([partidaHtml],{type:'text/html;charset=utf-8'})
-  const url=URL.createObjectURL(blob)
-  const w=window.open(url,'_blank')
-  if(w)w.onload=()=>{setTimeout(()=>{w.print();URL.revokeObjectURL(url)},400)}
+  abrirInforme(partidaHtml,'Entrada_'+(pt.numero||pt.lote||''))
 }
 
 // ── PEDIDOS PROVEEDORES ───────────────────────────────────────
@@ -9013,10 +9144,7 @@ async function generarPDFResultado(id){
         '<div style="color:#9d9d98">Todavía no hay pedidos con este lote.</div>')+'</div>'+
     (r.observaciones?'<div class="section"><div class="section-title">Observaciones</div><div class="obs-box">'+e(r.observaciones)+'</div></div>':'')+
     '<div class="footer"><span>Naturfarms Organic · Informe de resultado de partida</span><span>Generado el '+new Date().toLocaleString('es-ES')+'</span></div></body></html>'
-  const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}))
-  const w=window.open(url,'_blank')
-  if(w)w.onload=()=>{setTimeout(()=>{w.print();URL.revokeObjectURL(url)},400)}
-  else toast('Permite las ventanas emergentes para ver el informe','err')
+  abrirInforme(html,'Resultado_partida_'+(r.lote||''))
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -9444,10 +9572,7 @@ async function cvPDF(id){
     '<div style="font-size:11px;color:#6b6b67;line-height:1.5;margin-top:4px">Esta cuenta de venta detalla la liquidación de la fruta entregada y sirve de base para que el agricultor emita su factura a '+e(CMR_REMITENTE.split('\n')[0])+' por el importe indicado. Los kg de mermas no se abonan.</div>'+
     '<div class="firmas"><div class="firma">Conforme, el agricultor</div><div class="firma">Por '+e(CMR_REMITENTE.split('\n')[0])+'</div></div>'+
     '<div class="footer"><span>Naturfarms Organic · Cuenta de venta '+e(c.numero)+'</span><span>Generado el '+new Date().toLocaleString('es-ES')+'</span></div></body></html>'
-  const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}))
-  const w=window.open(url,'_blank')
-  if(w)w.onload=()=>{setTimeout(()=>{w.print();URL.revokeObjectURL(url)},400)}
-  else toast('Permite las ventanas emergentes para ver el PDF','err')
+  abrirInforme(html,'Cuenta_venta_'+(c.numero||''))
 }
 
 async function loadResultados(){
@@ -10036,10 +10161,7 @@ async function generarPDFReclamacion(id){
     '<span>Generado el '+new Date().toLocaleString('es-ES')+'</span></div>'+
     '</body></html>'
 
-  const blob=new Blob([reclamHtml],{type:'text/html;charset=utf-8'})
-  const url=URL.createObjectURL(blob)
-  const w=window.open(url,'_blank')
-  if(w)w.onload=()=>{setTimeout(()=>{w.print();URL.revokeObjectURL(url)},400)}
+  abrirInforme(reclamHtml,'Reclamacion_'+(p?.referencia||''))
 }
 
 // ── PLANNING DE CONFECCIÓN ────────────────────────────────────
@@ -10242,10 +10364,7 @@ async function imprimirPlanning(){
     '<span>Naturfarms Organic · Planning de Confección</span><span>Generado el '+new Date().toLocaleString('es-ES')+'</span></div>'+
     '</body></html>'
 
-  const blob=new Blob([planHtml],{type:'text/html;charset=utf-8'})
-  const url=URL.createObjectURL(blob)
-  const w=window.open(url,'_blank')
-  if(w)w.onload=()=>{setTimeout(()=>{w.print();URL.revokeObjectURL(url)},400)}
+  abrirInforme(planHtml,'Planning_'+lunes.toLocaleDateString('sv-SE'))
 }
 
 function checkFechaHistorica(){
@@ -10649,10 +10768,7 @@ async function imprimirInformeCompras(){
     '<span>Naturfarms Organic · Precios de compra</span><span>Generado el '+new Date().toLocaleString('es-ES')+'</span></div>'+
     '</body></html>'
 
-  const blob=new Blob([html],{type:'text/html;charset=utf-8'})
-  const url=URL.createObjectURL(blob)
-  const w=window.open(url,'_blank')
-  if(w)w.onload=()=>{setTimeout(()=>{w.print();URL.revokeObjectURL(url)},400)}
+  abrirInforme(html,'Informe_compras_'+new Date().toLocaleDateString('sv-SE'))
 }
 
 async function imprimirOferta(){
@@ -10746,10 +10862,7 @@ function imprimirOfertaDoc(tarifas,meta){
     '<span>Naturfarms Organic · Oferta Semanal</span><span>Generado el '+new Date().toLocaleString('es-ES')+'</span></div>'+
     '</body></html>'
 
-  const blob=new Blob([ofertaHtml],{type:'text/html;charset=utf-8'})
-  const url=URL.createObjectURL(blob)
-  const w=window.open(url,'_blank')
-  if(w)w.onload=()=>{setTimeout(()=>{w.print();URL.revokeObjectURL(url)},400)}
+  abrirInforme(ofertaHtml,'Oferta_semana_'+(numSemana||''))
 }
 
 // ── OFERTAS (guardadas desde la tarifa, editables e imprimibles) ──
