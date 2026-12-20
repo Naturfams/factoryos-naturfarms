@@ -261,28 +261,32 @@ tr:hover td{background:var(--bg)}
     <div class="nav-item" onclick="showPage('cuadro-mandos',this)" data-roles="admin"><i class="ti ti-chart-dots-3"></i>Cuadro de mandos</div>
     <div class="nav-item" onclick="showPage('mi-perfil',this)" data-roles="admin,calidad,operario,comercial"><i class="ti ti-user-circle"></i>Mi perfil</div>
     <div class="nav-sec">Ventas</div>
-    <div class="nav-item" onclick="showPage('pedidos',this)" data-roles="admin,comercial,calidad,operario"><i class="ti ti-shopping-cart"></i>Pedidos</div>
-    <div class="nav-item" onclick="showPage('proveedores',this)" data-roles="admin,comercial,calidad,operario"><i class="ti ti-truck-loading"></i>Proveedores</div>
-    <div class="nav-item" onclick="showPage('ped-proveedores',this)" data-roles="admin,comercial,calidad,operario"><i class="ti ti-building-store"></i>Ped. proveedores<span class="nav-badge" id="badge-pedprov">0</span></div>
-    <div class="nav-item" onclick="showPage('reclamaciones',this)" data-roles="admin,comercial,calidad,operario"><i class="ti ti-alert-octagon"></i>Reclamaciones</div>
-    <div class="nav-item" onclick="showPage('tarifas',this)" data-roles="admin,comercial"><i class="ti ti-tag"></i>Tarifas</div>
-    <div class="nav-item" onclick="showPage('clientes',this)" data-roles="admin,comercial,calidad,operario"><i class="ti ti-users"></i>Clientes</div>
+    <div class="nav-item" onclick="showPage('pedidos',this)" data-roles="admin,comercial,calidad,operario,administracion"><i class="ti ti-shopping-cart"></i>Pedidos</div>
+    <div class="nav-item" onclick="showPage('proveedores',this)" data-roles="admin,comercial,calidad,operario,administracion"><i class="ti ti-truck-loading"></i>Proveedores</div>
+    <div class="nav-item" onclick="showPage('ped-proveedores',this)" data-roles="admin,comercial,calidad,operario,administracion"><i class="ti ti-building-store"></i>Ped. proveedores<span class="nav-badge" id="badge-pedprov">0</span></div>
+    <div class="nav-item" onclick="showPage('reclamaciones',this)" data-roles="admin,comercial,calidad,operario,administracion"><i class="ti ti-alert-octagon"></i>Reclamaciones</div>
+    <div class="nav-item" onclick="showPage('tarifas',this)" data-roles="admin,comercial,administracion"><i class="ti ti-tag"></i>Tarifas</div>
+    <div class="nav-item" onclick="showPage('clientes',this)" data-roles="admin,comercial,calidad,operario,administracion"><i class="ti ti-users"></i>Clientes</div>
     <div class="nav-item" onclick="showPage('equipo-comercial',this)" data-roles="admin,comercial"><i class="ti ti-briefcase"></i>Equipo comercial</div>
     <div class="nav-sec">Operaciones</div>
-    <div class="nav-item" onclick="showPage('preparacion',this)" data-roles="admin,comercial,calidad,operario"><i class="ti ti-package"></i>Preparación<span class="nav-badge" id="badge-prep">0</span></div>
-    <div class="nav-item" onclick="showPage('planning',this)" data-roles="admin,comercial,calidad,operario"><i class="ti ti-calendar-week"></i>Planning</div>
+    <div class="nav-item" onclick="showPage('preparacion',this)" data-roles="admin,comercial,calidad,operario,administracion"><i class="ti ti-package"></i>Preparación<span class="nav-badge" id="badge-prep">0</span></div>
+    <div class="nav-item" onclick="showPage('planning',this)" data-roles="admin,comercial,calidad,operario,administracion"><i class="ti ti-calendar-week"></i>Planning</div>
     <div class="nav-item" onclick="showPage('calidad',this)" data-roles="admin,comercial,calidad"><i class="ti ti-clipboard-check"></i>Calidad<span class="nav-badge" id="badge-qc">0</span></div>
-    <div class="nav-item" onclick="showPage('partidas',this)" data-roles="admin,comercial,calidad,operario"><i class="ti ti-truck-delivery"></i>Partidas entrada</div>
-    <div class="nav-item" onclick="showPage('envios',this)" data-roles="admin,comercial,calidad,operario"><i class="ti ti-truck"></i>Envíos<span class="nav-badge" id="badge-envios">0</span></div>
+    <div class="nav-item" onclick="showPage('partidas',this)" data-roles="admin,comercial,calidad,operario,administracion"><i class="ti ti-truck-delivery"></i>Partidas entrada</div>
+    <div class="nav-item" onclick="showPage('envios',this)" data-roles="admin,comercial,calidad,operario,administracion"><i class="ti ti-truck"></i>Envíos<span class="nav-badge" id="badge-envios">0</span></div>
     <div class="nav-sec">Almacén</div>
-    <div class="nav-item" onclick="showPage('stock',this)" data-roles="admin,comercial,calidad,operario"><i class="ti ti-box"></i>Stock</div>
-    <div class="nav-item" onclick="showPage('productos',this)" data-roles="admin,comercial,calidad,operario"><i class="ti ti-apple"></i>Productos</div>
+    <div class="nav-item" onclick="showPage('stock',this)" data-roles="admin,comercial,calidad,operario,administracion"><i class="ti ti-box"></i>Stock</div>
+    <div class="nav-item" onclick="showPage('productos',this)" data-roles="admin,comercial,calidad,operario,administracion"><i class="ti ti-apple"></i>Productos</div>
     <div class="nav-sec">Informes</div>
-    <div class="nav-item" onclick="showPage('informes-qc',this)" data-roles="admin,comercial,calidad,operario"><i class="ti ti-report-analytics"></i>Informes QC</div>
+    <div class="nav-item" onclick="showPage('informes-qc',this)" data-roles="admin,comercial,calidad,operario,administracion"><i class="ti ti-report-analytics"></i>Informes QC</div>
     <div class="nav-sec">Equipo</div>
     <div class="nav-item" onclick="showPage('equipo',this)" data-roles="admin"><i class="ti ti-users-group"></i>Equipo<span class="nav-badge" id="badge-equipo">0</span></div>
     <div class="nav-sec">Administración</div>
     <div class="nav-item" onclick="showPage('usuarios',this)" data-roles="admin"><i class="ti ti-shield-lock"></i>Usuarios</div>
+    <div class="nav-item" onclick="showPage('permisos',this)" data-roles="admin"><i class="ti ti-adjustments-check"></i>Permisos por rol</div>
+    <div class="nav-sec">Personal</div>
+    <div class="nav-item" id="nav-trabajadores" onclick="showPage('trabajadores',this)" data-roles="admin"><i class="ti ti-id-badge-2"></i>Trabajadores</div>
+    <div class="nav-item" id="nav-partes-diarios" onclick="showPage('partes-diarios',this)" data-roles="admin,operario,administracion"><i class="ti ti-clock-check"></i>Partes diarios</div>
     <div class="sidebar-footer">
       <button class="btn btn-primary" id="btn-instalar" style="width:100%;justify-content:center;margin-bottom:8px;display:none" onclick="appInstalar()"><i class="ti ti-device-mobile-down"></i>Instalar app en el móvil</button>
       <button class="btn" style="width:100%;justify-content:center" onclick="doLogout()"><i class="ti ti-logout"></i>Cerrar sesión</button>
@@ -1179,6 +1183,17 @@ tr:hover td{background:var(--bg)}
     </div>
 
     <!-- USUARIOS -->
+    <div class="page" id="page-permisos">
+      <div class="ph"><h1 class="pt">Permisos por rol</h1>
+        <div class="ph-actions" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span id="perm-cambios" style="font-size:12.5px;color:var(--orange-text)"></span>
+          <button class="btn" onclick="permRestablecer()"><i class="ti ti-restore"></i>Valores por defecto</button>
+          <button class="btn btn-primary" id="perm-guardar" onclick="permGuardar()" disabled><i class="ti ti-device-floppy"></i>Guardar cambios</button>
+        </div></div>
+      <div style="font-size:12.5px;color:var(--text2);margin-bottom:12px">Marca a qué apartados del menú puede entrar cada rol. El administrador siempre tiene acceso a todo. Los cambios se aplican cuando cada usuario vuelve a abrir la app.</div>
+      <div id="perm-aviso"></div>
+      <div class="card" style="padding:0;overflow-x:auto"><div id="perm-tabla"><div class="loading"><i class="ti ti-loader ti-spin"></i></div></div></div>
+    </div>
     <div class="page" id="page-usuarios">
       <div class="ph"><h1 class="pt">Usuarios</h1><button class="btn btn-primary" onclick="openModal('modal-usuario')"><i class="ti ti-user-plus"></i>Invitar usuario</button></div>
       <div class="card" style="padding:0"><div id="tabla-usuarios"><div class="loading"><i class="ti ti-loader ti-spin"></i></div></div></div>
@@ -1258,6 +1273,57 @@ tr:hover td{background:var(--bg)}
       </div>
     </div>
 
+
+    <!-- ══ PERSONAL · TRABAJADORES ══ -->
+    <div class="page" id="page-trabajadores">
+      <div class="ph"><h1 class="pt">Trabajadores</h1>
+        <div class="ph-actions" style="display:flex;gap:8px"><button class="btn btn-primary" onclick="trAbrir()"><i class="ti ti-user-plus"></i>Nuevo trabajador</button></div></div>
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab(this,'tab-trab-lista')">Listado de trabajadores</div>
+        <div class="tab" onclick="switchTab(this,'tab-trab-horas');trHorasCargar()">Registro de horas</div>
+      </div>
+      <div id="tab-trab-lista">
+        <div class="filter-row">
+          <input type="text" id="tr-buscar" placeholder="Buscar por nombre, DNI o puesto…" oninput="trPintarLista()" style="flex:1;min-width:180px">
+          <label style="display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap"><input type="checkbox" id="tr-ver-bajas" onchange="trPintarLista()" style="width:auto;min-height:0"> Ver también los de baja</label>
+        </div>
+        <div class="card" style="padding:0;overflow-x:auto"><div id="tr-lista"><div class="loading"><i class="ti ti-loader ti-spin"></i></div></div></div>
+      </div>
+      <div id="tab-trab-horas" style="display:none">
+        <div class="filter-row">
+          <select id="trh-trab" onchange="trHorasCargar()" style="min-width:200px"><option value="">Todos los trabajadores (resumen)</option></select>
+          <input type="month" id="trh-mes" onchange="trHorasCargar()">
+          <button class="btn" onclick="trHorasImprimir()"><i class="ti ti-printer"></i>Imprimir / PDF</button>
+        </div>
+        <div class="metrics" id="trh-kpis" style="grid-template-columns:repeat(4,1fr);margin-bottom:12px"></div>
+        <div class="card" style="padding:0;overflow-x:auto"><div id="trh-tabla"></div></div>
+      </div>
+    </div>
+
+    <!-- ══ PERSONAL · PARTES DIARIOS ══ -->
+    <div class="page" id="page-partes-diarios">
+      <div class="ph"><h1 class="pt">Partes diarios</h1>
+        <div class="ph-actions" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-sm" onclick="pdCambiarDia(-1)" title="Día anterior"><i class="ti ti-chevron-left"></i></button>
+          <input type="date" id="pd-fecha" onchange="pdCargar()" style="width:auto">
+          <button class="btn btn-sm" onclick="pdCambiarDia(1)" title="Día siguiente"><i class="ti ti-chevron-right"></i></button>
+          <button class="btn btn-sm" onclick="pdIrHoy()">Hoy</button>
+          <button class="btn" onclick="pdImprimir()"><i class="ti ti-printer"></i>Imprimir parte</button>
+        </div></div>
+      <div id="pd-aviso"></div>
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab(this,'tab-pd-horario')"><i class="ti ti-clock"></i> Horario</div>
+        <div class="tab" onclick="switchTab(this,'tab-pd-firmas')"><i class="ti ti-signature"></i> Firmas</div>
+      </div>
+      <div id="tab-pd-horario">
+        <div class="card" style="padding:0;overflow-x:auto"><div id="pd-horario"><div class="loading"><i class="ti ti-loader ti-spin"></i></div></div></div>
+        <div style="font-size:11.5px;color:var(--text3);margin-top:6px">Se guarda solo al cambiar cada hora. El botón <i class="ti ti-clock-play"></i> pone la hora actual. Horas trabajadas = salida − entrada − descanso.</div>
+      </div>
+      <div id="tab-pd-firmas" style="display:none">
+        <div class="card" style="padding:0;overflow-x:auto"><div id="pd-firmas"></div></div>
+        <div style="font-size:11.5px;color:var(--text3);margin-top:6px">Pulsa en el recuadro para firmar. Si al firmar la entrada (o la salida) todavía no tiene hora, se apunta la hora actual.</div>
+      </div>
+    </div>
   </main>
 </div>
 
@@ -1495,6 +1561,46 @@ tr:hover td{background:var(--bg)}
   </div>
 </div>
 
+<!-- ══ PERSONAL: ficha de trabajador ══ -->
+<div class="modal-bg" id="modal-trabajador">
+  <div class="modal" style="width:520px">
+    <h3 id="tr-titulo">Nuevo trabajador <button class="close-btn" onclick="closeModal('modal-trabajador')">×</button></h3>
+    <input type="hidden" id="tr-id">
+    <div class="err-box" id="tr-err"></div>
+    <div class="fg"><label>Nombre y apellidos *</label><input type="text" id="tr-nombre"></div>
+    <div class="frow">
+      <div class="fg"><label>DNI / NIE</label><input type="text" id="tr-dni"></div>
+      <div class="fg"><label>Puesto</label><input type="text" id="tr-puesto" list="tr-puestos" placeholder="Confección, almacén, carretillero…"><datalist id="tr-puestos"></datalist></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>Teléfono</label><input type="tel" id="tr-telefono"></div>
+      <div class="fg"><label>Fecha de alta</label><input type="date" id="tr-alta"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>Precio por hora trabajada (€)</label><input type="number" id="tr-precio" step="0.01" min="0" placeholder="0,00"></div>
+      <div class="fg"></div>
+    </div>
+    <div class="fg"><label>Notas</label><textarea id="tr-notas" rows="2"></textarea></div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:12px"><input type="checkbox" id="tr-activo" style="width:auto;min-height:0" checked> En activo (sale en los partes diarios)</label>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="closeModal('modal-trabajador')">Cancelar</button><button class="btn btn-primary" id="tr-guardar" onclick="trGuardar()"><i class="ti ti-device-floppy"></i>Guardar</button></div>
+  </div>
+</div>
+<!-- ══ PERSONAL: firma ══ -->
+<div class="modal-bg" id="modal-firma">
+  <div class="modal" style="width:560px">
+    <h3 id="fm-titulo">Firma <button class="close-btn" onclick="closeModal('modal-firma')">×</button></h3>
+    <div id="fm-info" style="font-size:13px;color:var(--text2);margin-bottom:8px"></div>
+    <div style="border:2px dashed var(--border2);border-radius:10px;background:#fff;touch-action:none;position:relative">
+      <canvas id="fm-canvas" style="display:block;width:100%;height:220px;touch-action:none;cursor:crosshair"></canvas>
+      <div id="fm-guia" style="position:absolute;left:16px;right:16px;bottom:40px;border-bottom:1px solid #ccc;pointer-events:none"></div>
+      <div style="position:absolute;left:16px;bottom:16px;font-size:11px;color:#999;pointer-events:none">Firme aquí con el dedo</div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:space-between;margin-top:12px">
+      <button class="btn" onclick="fmBorrar()"><i class="ti ti-eraser"></i>Borrar</button>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal('modal-firma')">Cancelar</button><button class="btn btn-primary" id="fm-guardar" onclick="fmGuardar()"><i class="ti ti-check"></i>Guardar firma</button></div>
+    </div>
+  </div>
+</div>
 <div class="modal-bg" id="modal-cerrar-reclamacion">
   <div class="modal" style="width:500px">
     <h3>Cerrar reclamación <button class="close-btn" onclick="closeModal('modal-cerrar-reclamacion')">×</button></h3>
@@ -1780,7 +1886,7 @@ tr:hover td{background:var(--bg)}
     <div class="fg"><label>Rol</label>
       <select id="eu-rol">
         <option value="operario">Operario</option><option value="comercial">Comercial</option>
-        <option value="calidad">Resp. Calidad</option><option value="admin">Administrador</option>
+        <option value="calidad">Resp. Calidad</option><option value="administracion">Administración (oficina)</option><option value="admin">Administrador</option>
       </select>
     </div>
     <div class="fg"><label>Estado</label>
@@ -1817,7 +1923,7 @@ tr:hover td{background:var(--bg)}
     <div class="fg"><label>Rol</label>
       <select id="uu-rol">
         <option value="operario">Operario</option><option value="comercial">Comercial</option>
-        <option value="calidad">Resp. Calidad</option><option value="admin">Administrador</option>
+        <option value="calidad">Resp. Calidad</option><option value="administracion">Administración (oficina)</option><option value="admin">Administrador</option>
       </select>
     </div>
     <div class="err-box" id="usuario-err"></div>
@@ -2302,8 +2408,8 @@ function lineasParaTelegram(lineas){
 
 let proveedoresList=[]
 let _proveedorDesdePedido=false
-const ROL_LABEL={admin:'Administrador',calidad:'Resp. Calidad',operario:'Operario',comercial:'Comercial'}
-const ROL_BADGE={admin:'b-admin',calidad:'b-calidad',operario:'b-operario',comercial:'b-comercial'}
+const ROL_LABEL={admin:'Administrador',administracion:'Administración',calidad:'Resp. Calidad',operario:'Operario',comercial:'Comercial'}
+const ROL_BADGE={admin:'b-admin',administracion:'b-ext',calidad:'b-calidad',operario:'b-operario',comercial:'b-comercial'}
 
 let currentUser=null,currentPerfil=null
 let _editandoReferencia=null
@@ -2405,13 +2511,12 @@ async function initApp(user){
   document.getElementById('u-nombre').textContent=perfil.nombre
   document.getElementById('u-rol').textContent=ROL_LABEL[perfil.rol]||perfil.rol
   document.getElementById('u-avatar').textContent=perfil.nombre.charAt(0).toUpperCase()
-  document.querySelectorAll('.nav-item[data-roles]').forEach(el=>{
-    el.style.display=el.dataset.roles.split(',').includes(perfil.rol)?'flex':'none'
-  })
-  // Usuarios añadidos al equipo comercial (aunque su rol sea otro) también ven "Mis clientes"
-  if(perfil.es_comercial===true)document.getElementById('nav-mis-clientes').style.display='flex'
+  // Menú según los permisos de cada rol (Administración → Permisos por rol).
+  // Los usuarios añadidos al equipo comercial (aunque su rol sea otro) también ven "Mis clientes".
+  await permCargar()
+  permAplicarMenu()
   initBadgeMisClientes()
-  if(!can('admin,comercial,calidad,operario')){document.getElementById('btn-nuevo-pedido').style.display='none';document.getElementById('btn-dash-nuevo-pedido').style.display='none'}
+  if(!can('admin,comercial,calidad,operario,administracion')){document.getElementById('btn-nuevo-pedido').style.display='none';document.getElementById('btn-dash-nuevo-pedido').style.display='none'}
   document.getElementById('login-screen').style.display='none'
   document.getElementById('app-screen').style.display='flex'
   const [{data:c},{data:t},{data:pv}]=await Promise.all([
@@ -3754,7 +3859,7 @@ async function loadCuadroMandos(){
   }
   loadCMComercial()
   const senBlock=document.getElementById('cm-ventas-sensible')
-  const vePermiso=can('admin,comercial,calidad')
+  const vePermiso=can('admin,comercial,calidad,administracion')
   if(senBlock)senBlock.style.display=vePermiso?'':'none'
 
   const [
@@ -3952,7 +4057,7 @@ async function renderTablaPedidos(data){
     const {data:prods}=await db.from('pedido_productos').select('*').in('pedido_id',ids).order('orden')
     ;(prods||[]).forEach(p=>{if(!prodMap[p.pedido_id])prodMap[p.pedido_id]=[];prodMap[p.pedido_id].push(p)})
   }
-  const canEdit=can('admin,comercial,operario,calidad')
+  const canEdit=can('admin,comercial,operario,calidad,administracion')
   let rows='',cards=''
   data.forEach(p=>{
     const prods=prodMap[p.id]||[]
@@ -4750,10 +4855,388 @@ function renderRegistroVisitas(){
     '</tbody></table>':'<div class="empty">Sin visitas registradas todavía</div>'
 }
 
+// ══════════ PERSONAL: trabajadores, registro de horas y partes diarios ══════════
+let _trab=[],_pdFilas={},_trTablaOk=true
+const prEsc=v=>tpEsc(v)
+const prHoy=()=>new Date().toLocaleDateString('sv-SE')
+function prMin(h){if(!h)return null;const [a,b]=String(h).split(':').map(Number);return isNaN(a)?null:a*60+(b||0)}
+// Minutos trabajados: salida − entrada − descanso (si sale después de medianoche, se suma un día)
+function prMinTrab(p){const e=prMin(p?.entrada),s=prMin(p?.salida);if(e==null||s==null)return null;let m=s-e;if(m<0)m+=1440;return Math.max(0,m-(parseInt(p.descanso_min)||0))}
+function prHM(m){if(m==null)return '—';const h=Math.floor(m/60),mm=Math.round(m%60);return h+'h'+(mm?' '+String(mm).padStart(2,'0')+'m':'')}
+const prHora=h=>h?String(h).slice(0,5):''
+const prEur=v=>v==null||isNaN(v)?'—':v.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'
+const prPrecio=t=>t&&t.precio_hora!=null&&t.precio_hora!==''?parseFloat(t.precio_hora):null
+const prImporte=(min,t)=>{const pr=prPrecio(t);return pr==null||min==null?null:Math.round(min/60*pr*100)/100}
+function prErrTabla(error){
+  if(error&&/trabajadores_parte/.test(error.message||''))return 'Falta ejecutar en Supabase el archivo <strong>personal_permisos.sql</strong> para que los operarios vean el parte diario.'
+  if(error&&/relation|does not exist|schema cache|not find the table/i.test(error.message||''))return 'Falta ejecutar en Supabase el archivo <strong>personal.sql</strong> (crea las tablas de trabajadores y partes diarios).'
+  return error?'Error: '+prEsc(error.message):''
+}
+async function trCargarTrabajadores(){
+  // Los operarios solo reciben nombre y puesto (sin DNI, teléfono ni precio por hora)
+  const {data,error}=can('admin')?await db.from('trabajadores').select('*').order('nombre'):await db.from('trabajadores_parte').select('*').order('nombre')
+  _trTablaOk=!error;_trab=data||[]
+  return error
+}
+
+// ── Listado de trabajadores ──
+async function loadTrabajadores(){
+  const error=await trCargarTrabajadores()
+  if(error){document.getElementById('tr-lista').innerHTML='<div class="empty" style="padding:20px">'+prErrTabla(error)+'</div>';return}
+  trPintarLista()
+  const sel=document.getElementById('trh-trab'),v=sel.value
+  sel.innerHTML='<option value="">Todos los trabajadores (resumen)</option>'+_trab.map(t=>'<option value="'+t.id+'">'+prEsc(t.nombre)+(t.activo===false?' (baja)':'')+'</option>').join('')
+  sel.value=v
+  if(!document.getElementById('trh-mes').value)document.getElementById('trh-mes').value=prHoy().slice(0,7)
+  if(document.getElementById('tab-trab-horas').style.display!=='none')trHorasCargar()
+}
+function trPintarLista(){
+  const q=cn(document.getElementById('tr-buscar').value||''),bajas=document.getElementById('tr-ver-bajas').checked
+  const lista=_trab.filter(t=>(bajas||t.activo!==false)&&(!q||cn([t.nombre,t.dni,t.puesto].join(' ')).includes(q)))
+  const box=document.getElementById('tr-lista')
+  if(!lista.length){box.innerHTML='<div class="empty" style="padding:24px">'+(_trab.length?'No hay trabajadores con ese filtro':'Todavía no hay trabajadores. Pulsa <strong>Nuevo trabajador</strong> para añadir el primero.')+'</div>';return}
+  box.innerHTML='<table><thead><tr><th>Nombre</th><th>DNI / NIE</th><th>Puesto</th><th>Teléfono</th><th>Alta</th><th>€/hora</th><th>Estado</th><th></th></tr></thead><tbody>'+
+    lista.map(t=>'<tr style="'+(t.activo===false?'opacity:.55':'')+'"><td><strong>'+prEsc(t.nombre)+'</strong>'+(t.notas?'<div style="font-size:11px;color:var(--text3)">'+prEsc(t.notas)+'</div>':'')+'</td>'+
+      '<td>'+prEsc(t.dni||'—')+'</td><td>'+prEsc(t.puesto||'—')+'</td>'+
+      '<td>'+(t.telefono?'<a href="tel:'+prEsc(t.telefono)+'" style="color:var(--accent)">'+prEsc(t.telefono)+'</a>':'—')+'</td>'+
+      '<td>'+(t.fecha_alta?fmt(t.fecha_alta):'—')+'</td>'+
+      '<td>'+(prPrecio(t)!=null?prEur(prPrecio(t)):'<span style="color:var(--orange-text);font-size:11.5px">Sin precio</span>')+'</td>'+
+      '<td>'+(t.activo===false?'<span class="badge b-low">De baja</span>':'<span class="badge b-ok">En activo</span>')+'</td>'+
+      '<td style="white-space:nowrap"><button class="btn btn-sm" data-id="'+t.id+'" onclick="trAbrir(this.dataset.id)"><i class="ti ti-edit"></i>Editar</button> '+
+      '<button class="btn btn-sm" data-id="'+t.id+'" onclick="trVerHoras(this.dataset.id)" title="Ver sus horas"><i class="ti ti-clock-hour-4"></i></button></td></tr>').join('')+
+    '</tbody></table>'
+}
+function trAbrir(id){
+  const t=id?_trab.find(x=>x.id===id):null
+  document.getElementById('tr-titulo').childNodes[0].textContent=(t?'Editar trabajador':'Nuevo trabajador')+' '
+  document.getElementById('tr-id').value=t?.id||''
+  document.getElementById('tr-nombre').value=t?.nombre||''
+  document.getElementById('tr-dni').value=t?.dni||''
+  document.getElementById('tr-puesto').value=t?.puesto||''
+  document.getElementById('tr-telefono').value=t?.telefono||''
+  document.getElementById('tr-alta').value=t?.fecha_alta||(t?'':prHoy())
+  document.getElementById('tr-notas').value=t?.notas||''
+  document.getElementById('tr-precio').value=t?.precio_hora??''
+  document.getElementById('tr-activo').checked=t?t.activo!==false:true
+  document.getElementById('tr-puestos').innerHTML=[...new Set(_trab.map(x=>x.puesto).filter(Boolean))].map(p=>'<option value="'+prEsc(p)+'">').join('')
+  document.getElementById('tr-err').style.display='none'
+  openModal('modal-trabajador')
+  setTimeout(()=>document.getElementById('tr-nombre').focus(),100)
+}
+async function trGuardar(){
+  const err=document.getElementById('tr-err'),btn=document.getElementById('tr-guardar')
+  const id=document.getElementById('tr-id').value
+  const datos={nombre:document.getElementById('tr-nombre').value.trim(),dni:document.getElementById('tr-dni').value.trim()||null,
+    puesto:document.getElementById('tr-puesto').value.trim()||null,telefono:document.getElementById('tr-telefono').value.trim()||null,
+    fecha_alta:document.getElementById('tr-alta').value||null,notas:document.getElementById('tr-notas').value.trim()||null,
+    activo:document.getElementById('tr-activo').checked,
+    precio_hora:document.getElementById('tr-precio').value===''?null:parseFloat(document.getElementById('tr-precio').value)}
+  if(datos.precio_hora!=null&&(isNaN(datos.precio_hora)||datos.precio_hora<0)){err.textContent='El precio por hora no es válido';err.style.display='block';return}
+  if(!datos.nombre){err.textContent='Escribe el nombre del trabajador';err.style.display='block';return}
+  btn.disabled=true
+  let {error}=id?await db.from('trabajadores').update(datos).eq('id',id):await db.from('trabajadores').insert(datos)
+  btn.disabled=false
+  if(error&&/precio_hora/.test(error.message||'')){err.innerHTML='Falta ejecutar en Supabase el archivo <strong>personal_precio_hora.sql</strong> para guardar el precio por hora.';err.style.display='block';return}
+  if(error){err.innerHTML=prErrTabla(error);err.style.display='block';return}
+  closeModal('modal-trabajador');toast(id?'Trabajador actualizado ✓':'Trabajador añadido ✓')
+  loadTrabajadores()
+}
+function trVerHoras(id){
+  document.getElementById('trh-trab').value=id
+  switchTab(document.querySelectorAll('#page-trabajadores .tab')[1],'tab-trab-horas')
+  trHorasCargar()
+}
+
+// ── Registro de horas por trabajador ──
+async function trHorasCargar(){
+  if(!document.getElementById('trh-mes').value)document.getElementById('trh-mes').value=prHoy().slice(0,7)
+  if(!_trab.length)await trCargarTrabajadores()
+  const mes=document.getElementById('trh-mes').value,tid=document.getElementById('trh-trab').value
+  const [y,m]=mes.split('-').map(Number),desde=mes+'-01',hasta=new Date(y,m,0).toLocaleDateString('sv-SE')
+  const box=document.getElementById('trh-tabla')
+  box.innerHTML='<div class="loading"><i class="ti ti-loader ti-spin"></i></div>'
+  let q=db.from('partes_diarios').select('*').gte('fecha',desde).lte('fecha',hasta).order('fecha')
+  if(tid)q=q.eq('trabajador_id',tid)
+  const {data,error}=await q
+  if(error){box.innerHTML='<div class="empty" style="padding:20px">'+prErrTabla(error)+'</div>';document.getElementById('trh-kpis').innerHTML='';return}
+  const partes=(data||[]).filter(p=>p.entrada||p.salida)
+  const kpi=(v,l)=>'<div class="metric"><div class="metric-label">'+l+'</div><div class="metric-value">'+v+'</div></div>'
+  const tot=partes.reduce((a,p)=>a+(prMinTrab(p)||0),0)
+  const nomMes=new Date(y,m-1,1).toLocaleDateString('es-ES',{month:'long',year:'numeric'})
+  if(tid){
+    const tt=_trab.find(x=>x.id===tid),pr=prPrecio(tt)
+    const dias=partes.length,inc=partes.filter(p=>!p.entrada||!p.salida).length,sinF=partes.filter(p=>!p.firma_entrada||!p.firma_salida).length
+    document.getElementById('trh-kpis').innerHTML=kpi(prHM(tot),'Horas en '+nomMes)+kpi(dias,'Días trabajados')+kpi(pr==null?'<span style="font-size:13px;color:var(--orange-text)">Sin precio/hora</span>':prEur(prImporte(tot,tt)),'Importe'+(pr==null?'':' ('+prEur(pr)+'/h)'))+kpi(sinF,'Días sin firmar')
+    box.innerHTML=partes.length?'<table><thead><tr><th>Fecha</th><th>Entrada</th><th>Descanso</th><th>Salida</th><th>Horas</th><th>Importe</th><th>Firma entrada</th><th>Firma salida</th></tr></thead><tbody>'+
+      partes.map(p=>'<tr><td>'+new Date(p.fecha+'T12:00').toLocaleDateString('es-ES',{weekday:'short',day:'2-digit',month:'2-digit'})+'</td><td>'+(prHora(p.entrada)||'—')+'</td><td>'+(p.descanso_min?p.descanso_min+' min':'—')+'</td><td>'+(prHora(p.salida)||'<span class="badge b-warn">Sin salida</span>')+'</td>'+
+        '<td><strong>'+prHM(prMinTrab(p))+'</strong></td><td>'+prEur(prImporte(prMinTrab(p),tt))+'</td><td>'+(p.firma_entrada?'<img src="'+p.firma_entrada+'" style="height:28px">':'<span class="badge b-low">Sin firmar</span>')+'</td><td>'+(p.firma_salida?'<img src="'+p.firma_salida+'" style="height:28px">':'<span class="badge b-low">Sin firmar</span>')+'</td></tr>').join('')+
+      '<tr style="background:var(--bg3);font-weight:700"><td colspan="4">Total '+nomMes+'</td><td>'+prHM(tot)+'</td><td>'+prEur(prImporte(tot,tt))+'</td><td colspan="2"></td></tr></tbody></table>':
+      '<div class="empty" style="padding:24px">No hay horas registradas este mes</div>'
+  }else{
+    const por={};partes.forEach(p=>{(por[p.trabajador_id]=por[p.trabajador_id]||[]).push(p)})
+    const filas=_trab.filter(t=>por[t.id]||t.activo!==false).map(t=>{const ps=por[t.id]||[];const min=ps.reduce((a,p)=>a+(prMinTrab(p)||0),0);return {t,ps,min,imp:prImporte(min,t),sinF:ps.filter(p=>!p.firma_entrada||!p.firma_salida).length}})
+    const impTot=filas.reduce((a,f)=>a+(f.imp||0),0),sinPrecio=filas.filter(f=>f.min&&f.imp==null).length
+    document.getElementById('trh-kpis').innerHTML=kpi(prHM(tot),'Horas totales en '+nomMes)+kpi(prEur(impTot)+(sinPrecio?'<div style="font-size:11px;color:var(--orange-text);font-weight:500">'+sinPrecio+' sin precio/hora</div>':''),'Importe total')+kpi(partes.length,'Partes registrados')+kpi(filas.reduce((a,f)=>a+f.sinF,0),'Partes sin firmar')
+    box.innerHTML=filas.length?'<table><thead><tr><th>Trabajador</th><th>Puesto</th><th>Días</th><th>Horas</th><th>€/hora</th><th>Importe</th><th>Sin firmar</th><th></th></tr></thead><tbody>'+
+      filas.map(f=>'<tr><td><strong>'+prEsc(f.t.nombre)+'</strong></td><td>'+prEsc(f.t.puesto||'—')+'</td><td>'+f.ps.length+'</td><td><strong>'+prHM(f.min)+'</strong></td><td>'+(prPrecio(f.t)!=null?prEur(prPrecio(f.t)):'<span style="color:var(--orange-text);font-size:11.5px">Sin precio</span>')+'</td><td><strong>'+prEur(f.imp)+'</strong></td><td>'+(f.sinF?'<span class="badge b-warn">'+f.sinF+'</span>':'—')+'</td>'+
+        '<td><button class="btn btn-sm" data-id="'+f.t.id+'" onclick="trVerHoras(this.dataset.id)">Ver días<i class="ti ti-arrow-right"></i></button></td></tr>').join('')+
+      '<tr style="background:var(--bg3);font-weight:700"><td colspan="3">Total</td><td>'+prHM(tot)+'</td><td></td><td>'+prEur(impTot)+'</td><td colspan="2"></td></tr></tbody></table>':
+      '<div class="empty" style="padding:24px">No hay trabajadores</div>'
+  }
+}
+function prCabeceraPDF(titulo,sub){
+  return '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #2d7a3a;padding-bottom:10px;margin-bottom:14px">'+
+    '<img src="data:image/png;base64,'+LOGO_B64+'" style="height:150px;margin:-48px 0 -48px -20px">'+
+    '<div style="text-align:right"><div style="font-size:20px;font-weight:800;color:#2d7a3a">'+titulo+'</div><div style="font-size:13px;color:#444">'+sub+'</div></div></div>'
+}
+const PR_CSS='*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;font-size:12px;color:#222;padding:24px 28px}table{width:100%;border-collapse:collapse}th{background:#2d7a3a;color:#fff;font-size:10.5px;text-transform:uppercase;padding:6px;text-align:left}td{border-bottom:1px solid #ddd;padding:6px;vertical-align:middle}tr{break-inside:avoid}.pie{margin-top:18px;font-size:10px;color:#888;display:flex;justify-content:space-between}'
+function trHorasImprimir(){
+  const tid=document.getElementById('trh-trab').value,mes=document.getElementById('trh-mes').value
+  const [y,m]=mes.split('-').map(Number),nomMes=new Date(y,m-1,1).toLocaleDateString('es-ES',{month:'long',year:'numeric'})
+  const t=_trab.find(x=>x.id===tid)
+  const tabla=document.getElementById('trh-tabla').querySelector('table')
+  if(!tabla){toast('No hay datos para imprimir','err');return}
+  const c=tabla.cloneNode(true);c.querySelectorAll('button').forEach(b=>b.closest('td').remove());c.querySelectorAll('th').forEach(th=>{if(!th.textContent.trim())th.remove()})
+  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Registro de horas</title><style>'+PR_CSS+'</style></head><body>'+
+    prCabeceraPDF('REGISTRO DE HORAS',(t?prEsc(t.nombre)+(t.dni?' · '+prEsc(t.dni):'')+' · ':'Todos los trabajadores · ')+nomMes)+c.outerHTML+
+    (t?'<div style="display:flex;gap:40px;margin-top:40px"><div style="flex:1;border-top:1px solid #333;padding-top:4px;font-size:11px">Firma del trabajador</div><div style="flex:1;border-top:1px solid #333;padding-top:4px;font-size:11px">Firma de la empresa</div></div>':'')+
+    '<div class="pie"><span>Naturfarms Organic · Registro de jornada</span><span>Generado el '+new Date().toLocaleString('es-ES')+'</span></div></body></html>'
+  abrirInforme(html,'Horas_'+(t?t.nombre:'todos')+'_'+mes)
+}
+
+// ── Partes diarios ──
+function pdFecha(){const el=document.getElementById('pd-fecha');if(!el.value)el.value=prHoy();return el.value}
+function pdCambiarDia(n){const d=new Date(pdFecha()+'T12:00');d.setDate(d.getDate()+n);document.getElementById('pd-fecha').value=d.toLocaleDateString('sv-SE');pdCargar()}
+function pdIrHoy(){document.getElementById('pd-fecha').value=prHoy();pdCargar()}
+async function loadPartesDiarios(){pdFecha();await pdCargar()}
+async function pdCargar(){
+  const fecha=pdFecha()
+  const e1=await trCargarTrabajadores()
+  const aviso=document.getElementById('pd-aviso')
+  if(e1){aviso.innerHTML='<div class="card" style="color:var(--orange-text)">'+prErrTabla(e1)+'</div>';document.getElementById('pd-horario').innerHTML='';document.getElementById('pd-firmas').innerHTML='';return}
+  const {data,error}=await db.from('partes_diarios').select('*').eq('fecha',fecha)
+  if(error){aviso.innerHTML='<div class="card" style="color:var(--orange-text)">'+prErrTabla(error)+'</div>';return}
+  aviso.innerHTML=fecha!==prHoy()?'<div style="font-size:12.5px;color:var(--orange-text);margin-bottom:8px"><i class="ti ti-calendar-exclamation"></i> Estás viendo el parte del '+new Date(fecha+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})+', no el de hoy</div>':''
+  _pdFilas={};(data||[]).forEach(p=>_pdFilas[p.trabajador_id]=p)
+  pdPintar()
+}
+function pdTrabajadoresDelDia(){
+  // En activo + los de baja que tengan algo apuntado ese día
+  return _trab.filter(t=>t.activo!==false||_pdFilas[t.id])
+}
+function pdPintar(){
+  const lista=pdTrabajadoresDelDia()
+  const vacio='<div class="empty" style="padding:24px">No hay trabajadores en activo. '+(can('admin')?'Añádelos en <a href="#" onclick="event.preventDefault();showPage(\'trabajadores\',document.getElementById(\'nav-trabajadores\'))" style="color:var(--accent)">Personal → Trabajadores</a>.':'Pide a un administrador que los añada.')+'</div>'
+  if(!lista.length){document.getElementById('pd-horario').innerHTML=vacio;document.getElementById('pd-firmas').innerHTML=vacio;return}
+  const ahora=(id,campo)=>'<button class="btn btn-sm" style="padding:4px 7px;min-height:0" data-id="'+id+'" data-c="'+campo+'" onclick="pdAhora(this.dataset.id,this.dataset.c)" title="Poner la hora actual"><i class="ti ti-clock-play"></i></button>'
+  let tot=0
+  document.getElementById('pd-horario').innerHTML='<table class="pd-tabla"><thead><tr><th>Trabajador</th><th>Entrada</th><th>Descanso</th><th>Salida</th><th>Horas</th></tr></thead><tbody>'+
+    lista.map(t=>{const p=_pdFilas[t.id]||{},mt=prMinTrab(p);tot+=mt||0
+      return '<tr><td><strong>'+prEsc(t.nombre)+'</strong>'+(t.puesto?'<div style="font-size:11px;color:var(--text3)">'+prEsc(t.puesto)+'</div>':'')+'</td>'+
+      '<td><div style="display:flex;gap:4px;align-items:center"><input type="time" value="'+prHora(p.entrada)+'" data-id="'+t.id+'" data-c="entrada" onchange="pdGuardarCampo(this)" style="width:110px">'+ahora(t.id,'entrada')+'</div></td>'+
+      '<td><div style="display:flex;gap:4px;align-items:center"><input type="number" min="0" step="5" placeholder="0" value="'+(p.descanso_min||'')+'" data-id="'+t.id+'" data-c="descanso_min" onchange="pdGuardarCampo(this)" style="width:72px"><span style="font-size:11px;color:var(--text3)">min</span></div></td>'+
+      '<td><div style="display:flex;gap:4px;align-items:center"><input type="time" value="'+prHora(p.salida)+'" data-id="'+t.id+'" data-c="salida" onchange="pdGuardarCampo(this)" style="width:110px">'+ahora(t.id,'salida')+'</div></td>'+
+      '<td id="pd-h-'+t.id+'"><strong>'+(mt==null?'—':prHM(mt))+'</strong></td></tr>'}).join('')+
+    '<tr style="background:var(--bg3);font-weight:700"><td colspan="4">Total del día</td><td id="pd-h-total">'+prHM(tot)+'</td></tr></tbody></table>'
+  const caja=(t,campo)=>{const p=_pdFilas[t.id]||{},img=p['firma_'+campo],en=p['firma_'+campo+'_en']
+    return '<div class="pd-firma" data-id="'+t.id+'" data-c="'+campo+'" onclick="fmAbrir(this.dataset.id,this.dataset.c)" style="cursor:pointer;height:64px;min-width:170px;border:'+(img?'1px solid var(--border)':'2px dashed var(--border2)')+';border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;position:relative">'+
+      (img?'<img src="'+img+'" style="max-height:56px;max-width:100%">'+(en?'<span style="position:absolute;right:5px;bottom:2px;font-size:9.5px;color:#888">'+new Date(en).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'</span>':''):
+        '<span style="font-size:12px;color:var(--text3)"><i class="ti ti-signature"></i> Pulsa para firmar</span>')+'</div>'}
+  document.getElementById('pd-firmas').innerHTML='<table class="pd-tabla"><thead><tr><th>Trabajador</th><th>Firma de entrada</th><th>Firma de salida</th></tr></thead><tbody>'+
+    lista.map(t=>{const p=_pdFilas[t.id]||{}
+      return '<tr><td><strong>'+prEsc(t.nombre)+'</strong><div style="font-size:11px;color:var(--text3)">'+(prHora(p.entrada)?'Entrada '+prHora(p.entrada):'')+(prHora(p.salida)?' · Salida '+prHora(p.salida):'')+'</div></td><td>'+caja(t,'entrada')+'</td><td>'+caja(t,'salida')+'</td></tr>'}).join('')+'</tbody></table>'
+}
+// Guarda (o crea) el parte de un trabajador para el día elegido
+async function pdGuardar(tid,cambios){
+  const fecha=pdFecha(),ex=_pdFilas[tid]
+  const datos={...cambios,modificado_por:currentPerfil?.nombre||null,modificado_en:new Date().toISOString()}
+  let res
+  if(ex?.id)res=await db.from('partes_diarios').update(datos).eq('id',ex.id).select().single()
+  else{
+    res=await db.from('partes_diarios').insert({trabajador_id:tid,fecha,...datos}).select().single()
+    if(res.error&&/duplicate|unique/i.test(res.error.message||'')){
+      // Otro móvil lo creó a la vez: se actualiza el existente
+      res=await db.from('partes_diarios').update(datos).eq('trabajador_id',tid).eq('fecha',fecha).select().single()
+    }
+  }
+  if(res.error){toast('No se pudo guardar: '+(res.error.message||''),'err');return null}
+  _pdFilas[tid]={...(ex||{}),...(res.data||{trabajador_id:tid,fecha,...datos})}
+  return _pdFilas[tid]
+}
+function pdRefrescarHoras(tid){
+  const c=document.getElementById('pd-h-'+tid);if(c){const m=prMinTrab(_pdFilas[tid]);c.innerHTML='<strong>'+(m==null?'—':prHM(m))+'</strong>'}
+  const tot=pdTrabajadoresDelDia().reduce((a,t)=>a+(prMinTrab(_pdFilas[t.id])||0),0)
+  const ct=document.getElementById('pd-h-total');if(ct)ct.textContent=prHM(tot)
+}
+async function pdGuardarCampo(el){
+  const tid=el.dataset.id,c=el.dataset.c
+  const v=c==='descanso_min'?(parseInt(el.value)||0):(el.value||null)
+  el.style.outline='2px solid var(--orange)'
+  const ok=await pdGuardar(tid,{[c]:v})
+  el.style.outline=ok?'2px solid var(--green)':'2px solid var(--red)'
+  setTimeout(()=>el.style.outline='',900)
+  if(ok)pdRefrescarHoras(tid)
+}
+function pdAhoraHora(){return new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',hour12:false})}
+async function pdAhora(tid,campo){
+  const inp=document.querySelector('#pd-horario input[data-id="'+tid+'"][data-c="'+campo+'"]')
+  if(inp.value&&!confirm('Ya tiene hora de '+campo+' ('+inp.value+'). ¿Cambiarla por la hora actual?'))return
+  inp.value=pdAhoraHora();await pdGuardarCampo(inp)
+}
+function pdImprimir(){
+  const fecha=pdFecha(),lista=pdTrabajadoresDelDia()
+  if(!lista.length){toast('No hay trabajadores','err');return}
+  const fechaTxt=new Date(fecha+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+  let tot=0
+  const filas=lista.map(t=>{const p=_pdFilas[t.id]||{},m=prMinTrab(p);tot+=m||0
+    const f=img=>img?'<img src="'+img+'" style="height:52px;max-width:100%">':''
+    return '<tr><td><strong>'+prEsc(t.nombre)+'</strong>'+(t.dni?'<div style="font-size:10px;color:#777">'+prEsc(t.dni)+'</div>':'')+'</td><td>'+(prHora(p.entrada)||'')+'</td><td>'+(p.descanso_min?p.descanso_min+' min':'')+'</td><td>'+(prHora(p.salida)||'')+'</td><td><strong>'+(m==null?'':prHM(m))+'</strong></td>'+
+      '<td style="height:46px">'+f(p.firma_entrada)+'</td><td>'+f(p.firma_salida)+'</td></tr>'}).join('')
+  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Parte diario</title><style>'+PR_CSS+'@media print{@page{size:A4 landscape;margin:10mm}}td{border:1px solid #ccc}</style></head><body>'+
+    prCabeceraPDF('PARTE DIARIO DE TRABAJO',fechaTxt)+
+    '<table><thead><tr><th>Trabajador</th><th>Entrada</th><th>Descanso</th><th>Salida</th><th>Horas</th><th style="width:22%">Firma entrada</th><th style="width:22%">Firma salida</th></tr></thead><tbody>'+filas+
+    '<tr style="background:#eef5ef;font-weight:700"><td colspan="4">Total del día</td><td>'+prHM(tot)+'</td><td colspan="2"></td></tr></tbody></table>'+
+    '<div class="pie"><span>Naturfarms Organic · Parte diario</span><span>Generado el '+new Date().toLocaleString('es-ES')+'</span></div></body></html>'
+  abrirInforme(html,'Parte_diario_'+fecha)
+}
+
+// ── Firma con el dedo ──
+let _fm={tid:null,campo:null,trazo:false,vacia:true}
+function fmAbrir(tid,campo){
+  const t=_trab.find(x=>x.id===tid),p=_pdFilas[tid]||{}
+  if(p['firma_'+campo]&&!confirm(t.nombre+' ya ha firmado la '+campo+'. ¿Firmar de nuevo?'))return
+  _fm={tid,campo,trazo:false,vacia:true}
+  document.getElementById('fm-titulo').childNodes[0].textContent='Firma de '+campo+' '
+  document.getElementById('fm-info').innerHTML='<strong>'+prEsc(t.nombre)+'</strong> · '+new Date(pdFecha()+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})
+  openModal('modal-firma')
+  setTimeout(fmPreparar,60)
+}
+function fmPreparar(){
+  const cv=document.getElementById('fm-canvas'),r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1
+  cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#14213d'
+  let ult=null
+  const pos=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture?.(e.pointerId);_fm.trazo=true;ult=pos(e);ctx.beginPath();ctx.arc(ult[0],ult[1],1.1,0,Math.PI*2);ctx.fillStyle='#14213d';ctx.fill();_fm.vacia=false}
+  cv.onpointermove=e=>{if(!_fm.trazo)return;e.preventDefault();const p=pos(e);ctx.beginPath();ctx.moveTo(ult[0],ult[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();ult=p}
+  cv.onpointerup=cv.onpointercancel=cv.onpointerleave=()=>{_fm.trazo=false}
+}
+function fmBorrar(){const cv=document.getElementById('fm-canvas');cv.getContext('2d').clearRect(0,0,cv.width,cv.height);_fm.vacia=true}
+async function fmGuardar(){
+  if(_fm.vacia){toast('Falta la firma','err');return}
+  const cv=document.getElementById('fm-canvas')
+  // Se guarda en tamaño reducido para que ocupe poco
+  const out=document.createElement('canvas'),W=420,H=Math.round(W*cv.height/cv.width)
+  out.width=W;out.height=H;out.getContext('2d').drawImage(cv,0,0,W,H)
+  const img=out.toDataURL('image/png')
+  const {tid,campo}=_fm,p=_pdFilas[tid]||{}
+  const cambios={['firma_'+campo]:img,['firma_'+campo+'_en']:new Date().toISOString()}
+  if(!p[campo])cambios[campo]=pdAhoraHora()
+  const btn=document.getElementById('fm-guardar');btn.disabled=true
+  const ok=await pdGuardar(tid,cambios)
+  btn.disabled=false
+  if(!ok)return
+  closeModal('modal-firma');toast('Firma guardada ✓');pdPintar()
+}
+
+// ══════════ PERMISOS POR ROL (Administración) ══════════
+// Cada apartado del menú tiene sus roles por defecto (data-roles). Desde Administración → Permisos por rol
+// se puede dar o quitar acceso a comercial, calidad y operario. El administrador siempre lo ve todo.
+const PERM_ROLES=[['administracion','Administración'],['comercial','Comercial'],['calidad','Calidad'],['operario','Operario']]
+const PERM_SIEMPRE=['dashboard','mi-perfil']                 // todos los roles, no se puede quitar
+const PERM_SOLO_ADMIN=['usuarios','permisos','trabajadores'] // datos delicados: solo administrador
+let _permisos={},_permTablaOk=true
+function permPagina(el){return (el.getAttribute('onclick')||'').match(/showPage\('([^']+)'/)?.[1]}
+function permDefecto(pagina,rol){
+  const el=[...document.querySelectorAll('#sidebar .nav-item[data-roles]')].find(n=>permPagina(n)===pagina)
+  return !!el&&(el.dataset.rolesDef||el.dataset.roles).split(',').includes(rol)
+}
+function permPuede(pagina,rol){
+  rol=rol||currentPerfil?.rol
+  if(!rol)return false
+  if(PERM_SIEMPRE.includes(pagina)||rol==='admin')return true
+  if(PERM_SOLO_ADMIN.includes(pagina))return false
+  const v=_permisos[rol]?.[pagina]
+  return v===undefined?permDefecto(pagina,rol):v
+}
+async function permCargar(){
+  document.querySelectorAll('#sidebar .nav-item[data-roles]').forEach(el=>{if(!el.dataset.rolesDef)el.dataset.rolesDef=el.dataset.roles})
+  const {data,error}=await db.from('permisos_roles').select('rol,pagina,permitido')
+  _permTablaOk=!error;_permisos={}
+  ;(data||[]).forEach(r=>{(_permisos[r.rol]=_permisos[r.rol]||{})[r.pagina]=r.permitido})
+}
+// Menú: muestra solo los apartados permitidos y oculta los títulos de sección vacíos
+function permAplicarMenu(){
+  document.querySelectorAll('#sidebar .nav-item[data-roles]').forEach(el=>{const pg=permPagina(el);el.style.display=pg&&permPuede(pg)?'flex':'none'})
+  if(currentPerfil?.es_comercial===true)document.getElementById('nav-mis-clientes').style.display='flex'
+  document.querySelectorAll('#sidebar .nav-sec').forEach(sec=>{
+    let el=sec.nextElementSibling,alguno=false
+    while(el&&!el.classList.contains('nav-sec')&&!el.classList.contains('sidebar-footer')){if(el.classList.contains('nav-item')&&el.style.display!=='none')alguno=true;el=el.nextElementSibling}
+    sec.style.display=alguno?'':'none'
+  })
+}
+function permPaginaPermitida(id){
+  if(!currentPerfil)return true
+  if(id==='mis-clientes'&&currentPerfil.es_comercial===true)return true
+  const existe=[...document.querySelectorAll('#sidebar .nav-item[data-roles]')].some(n=>permPagina(n)===id)
+  return !existe||permPuede(id)
+}
+// ── Pantalla de configuración ──
+let _permEdit={}
+async function loadPermisos(){
+  await permCargar()
+  _permEdit={};PERM_ROLES.forEach(([r])=>{_permEdit[r]={}})
+  permPintar()
+}
+function permPintar(){
+  const box=document.getElementById('perm-tabla')
+  document.getElementById('perm-aviso').innerHTML=_permTablaOk?'':'<div class="card" style="color:var(--orange-text);margin-bottom:12px"><i class="ti ti-alert-triangle"></i> Falta ejecutar en Supabase el archivo <strong>permisos_roles.sql</strong>. Hasta entonces se usan los permisos por defecto y no se pueden guardar cambios.</div>'
+  let html='<table><thead><tr><th>Apartado</th><th style="text-align:center">Administrador</th>'+PERM_ROLES.map(([r,l])=>'<th style="text-align:center">'+l+'</th>').join('')+'</tr></thead><tbody>'
+  let seccion=null
+  document.querySelectorAll('#sidebar > .nav-sec, #sidebar > .nav-item[data-roles]').forEach(el=>{
+    if(el.classList.contains('nav-sec')){seccion=el.textContent.trim();return}
+    const pg=permPagina(el);if(!pg)return
+    if(seccion){html+='<tr><td colspan="'+(2+PERM_ROLES.length)+'" style="background:var(--bg3);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);padding:6px 12px">'+tpEsc(seccion)+'</td></tr>';seccion=null}
+    const nombre=el.cloneNode(true);nombre.querySelectorAll('.nav-badge').forEach(b=>b.remove())
+    const fijo=PERM_SIEMPRE.includes(pg)?'todos':PERM_SOLO_ADMIN.includes(pg)?'admin':null
+    html+='<tr><td><i class="ti '+(el.querySelector('i.ti')?.className.replace('ti ','')||'')+'" style="color:var(--text3);margin-right:6px"></i>'+tpEsc(nombre.textContent.trim())+
+      (fijo==='admin'?' <span class="badge b-low" style="font-size:10px" title="Datos delicados: solo el administrador"><i class="ti ti-lock"></i> Solo administrador</span>':fijo==='todos'?' <span class="badge b-ext" style="font-size:10px"><i class="ti ti-lock"></i> Todos</span>':'')+'</td>'+
+      '<td style="text-align:center;color:var(--green-text);font-weight:700">✔</td>'+
+      PERM_ROLES.map(([r])=>{
+        const v=_permEdit[r][pg]!==undefined?_permEdit[r][pg]:permPuede(pg,r)
+        const cambiado=_permEdit[r][pg]!==undefined
+        return '<td style="text-align:center'+(cambiado?';background:var(--orange-bg,#fff4e5)':'')+'"><input type="checkbox" style="width:18px;height:18px;min-height:0" '+(v?'checked ':'')+(fijo||!_permTablaOk?'disabled ':'')+'data-r="'+r+'" data-p="'+pg+'" onchange="permCambiar(this)"></td>'}).join('')+'</tr>'
+  })
+  box.innerHTML=html+'</tbody></table>'
+  const n=PERM_ROLES.reduce((a,[r])=>a+Object.keys(_permEdit[r]).length,0)
+  document.getElementById('perm-guardar').disabled=!n||!_permTablaOk
+  document.getElementById('perm-cambios').textContent=n?n+' cambio'+(n>1?'s':'')+' sin guardar':''
+}
+function permCambiar(el){
+  const r=el.dataset.r,p=el.dataset.p
+  if(el.checked===permPuede(p,r))delete _permEdit[r][p];else _permEdit[r][p]=el.checked
+  permPintar()
+}
+async function permGuardar(){
+  const btn=document.getElementById('perm-guardar');btn.disabled=true
+  const filas=[]
+  PERM_ROLES.forEach(([r])=>Object.entries(_permEdit[r]).forEach(([p,v])=>filas.push({rol:r,pagina:p,permitido:v,modificado_por:currentPerfil?.nombre||null,modificado_en:new Date().toISOString()})))
+  const {error}=await db.from('permisos_roles').upsert(filas,{onConflict:'rol,pagina'})
+  if(error){btn.disabled=false;toast('No se pudo guardar: '+error.message,'err');return}
+  toast('Permisos guardados ✓ Se aplican cuando cada usuario vuelve a abrir la app')
+  await loadPermisos();permAplicarMenu()
+}
+async function permRestablecer(){
+  if(!confirm('¿Volver a los permisos por defecto para comercial, calidad y operario?'))return
+  const {error}=await db.from('permisos_roles').delete().neq('rol','')
+  if(error){toast('No se pudo restablecer: '+error.message,'err');return}
+  toast('Permisos por defecto restablecidos ✓');await loadPermisos();permAplicarMenu()
+}
+
 // ══ Versión de la app y actualización automática ══
 // La app instalada en el móvil se queda abierta en segundo plano y no vuelve a cargar la página:
 // al volver a ella (o cada 30 min) se comprueba si hay una versión nueva subida a GitHub y se recarga sola.
-const APP_VERSION='2026.12.20-2'
+const APP_VERSION='2026.12.20-8'
 async function appBuscarVersion(manual){
   try{
     const r=await fetch('./index.html?v='+Date.now(),{cache:'no-store'})
@@ -12027,13 +12510,15 @@ function calcularImporteAbono(){
 
 // ── ROUTER ────────────────────────────────────────────────────
 function showPage(id,el){
+  // Personal: solo administradores
+  if(!permPaginaPermitida(id)){toast('No tienes acceso a este apartado','err');return}
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'))
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'))
   document.getElementById('page-'+id).classList.add('active')
   if(el)el.classList.add('active')
   document.getElementById('sidebar').classList.remove('open')
   document.getElementById('sidebar-overlay').classList.remove('open')
-  const map={dashboard:loadDashboard,'cuadro-mandos':loadCuadroMandos,pedidos:loadPedidosHoy,'ped-proveedores':loadPedProvPendientes,reclamaciones:loadReclamaciones,clientes:loadClientesPagina,'equipo-comercial':loadEquipoComercial,'mis-clientes':loadMisClientes,proveedores:loadProveedores,preparacion:loadPreparacion,planning:loadPlanning,calidad:loadCalidad,envios:loadEnvios,stock:loadStock,productos:loadProductos,'informes-qc':loadInformesQC,usuarios:loadUsuarios,partidas:loadPartidas,tarifas:loadTarifas,'mi-perfil':loadMiPerfil,equipo:loadEquipoAdmin}
+  const map={permisos:loadPermisos,trabajadores:loadTrabajadores,'partes-diarios':loadPartesDiarios,dashboard:loadDashboard,'cuadro-mandos':loadCuadroMandos,pedidos:loadPedidosHoy,'ped-proveedores':loadPedProvPendientes,reclamaciones:loadReclamaciones,clientes:loadClientesPagina,'equipo-comercial':loadEquipoComercial,'mis-clientes':loadMisClientes,proveedores:loadProveedores,preparacion:loadPreparacion,planning:loadPlanning,calidad:loadCalidad,envios:loadEnvios,stock:loadStock,productos:loadProductos,'informes-qc':loadInformesQC,usuarios:loadUsuarios,partidas:loadPartidas,tarifas:loadTarifas,'mi-perfil':loadMiPerfil,equipo:loadEquipoAdmin}
   if(map[id])map[id]()
 }
 </script>
