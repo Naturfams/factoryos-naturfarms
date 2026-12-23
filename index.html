@@ -946,7 +946,7 @@ tr:hover td{background:var(--bg)}
     <div class="page" id="page-envios">
       <div class="ph"><h1 class="pt">Envíos</h1><button class="btn" onclick="tpAbrirTransportista()"><i class="ti ti-plus"></i>Nuevo transportista</button></div>
       <div class="tabs">
-        <div class="tab active" onclick="switchTab(this,'tab-envios-hoy')">Hoy</div>
+        <div class="tab active" onclick="switchTab(this,'tab-envios-hoy')">Esta semana</div>
         <div class="tab" onclick="switchTab(this,'tab-envios-hist')">Histórico</div>
         <div class="tab" onclick="switchTab(this,'tab-envios-cmr')">CMR</div>
         <div class="tab" onclick="switchTab(this,'tab-envios-transportes')"><i class="ti ti-truck"></i> Transportes</div>
@@ -5236,7 +5236,7 @@ async function permRestablecer(){
 // ══ Versión de la app y actualización automática ══
 // La app instalada en el móvil se queda abierta en segundo plano y no vuelve a cargar la página:
 // al volver a ella (o cada 30 min) se comprueba si hay una versión nueva subida a GitHub y se recarga sola.
-const APP_VERSION='2026.12.22-1'
+const APP_VERSION='2026.12.23-3'
 async function appBuscarVersion(manual){
   try{
     const r=await fetch('./index.html?v='+Date.now(),{cache:'no-store'})
@@ -7629,7 +7629,11 @@ function envResumenPalets(pedidos,prodMap){
     '</tbody></table></div>'
 }
 async function loadEnvios(){
-  const hoy=new Date().toISOString().split('T')[0]
+  const hoy=new Date().toLocaleDateString('sv-SE')
+  // Semana actual: de lunes a domingo
+  const _l=new Date();_l.setDate(_l.getDate()-((_l.getDay()+6)%7))
+  const lunes=_l.toLocaleDateString('sv-SE'),_d=new Date(_l);_d.setDate(_d.getDate()+6)
+  const domingo=_d.toLocaleDateString('sv-SE')
   const desde=new Date(Date.now()-10*86400000).toISOString().split('T')[0]
   // Desde hace 10 días hasta 30 días en el futuro para incluir pedidos futuros
   const hasta=new Date(Date.now()+30*86400000).toISOString().split('T')[0]
@@ -7641,17 +7645,14 @@ async function loadEnvios(){
     .not('estado','eq','Anulado')
     .order('fecha_recogida',{ascending:true})
 
-  // Lógica de "Hoy":
-  // - Recogida HOY: aparecen TODOS (con o sin transportista, con o sin transporte confirmado)
-  // - Días anteriores: solo si faltan confirmar (propios sin transporte_pedido, terceros sin Enviado)
-  // - Días futuros: todos los que tienen transportista asignado
+  // Qué se muestra:
+  // - Hoy y los días que quedan de ESTA SEMANA (hasta el domingo): todos los pedidos, confirmados o no
+  // - Días que ya han pasado: solo los que faltan por confirmar (propios sin transporte_pedido, terceros sin Enviado)
+  const envConfirmado=p=>p.proveedor?p.estado==='Enviado':!!p.transporte_pedido
   const pendientes=(pedidos||[]).filter(p=>{
-    const esHoy=p.fecha_recogida===hoy
-    const esFuturo=p.fecha_recogida>hoy
-    if(esHoy) return true
-    if(esFuturo) return false
-    if(p.proveedor) return p.estado!=='Enviado'
-    return !p.transporte_pedido
+    if(p.fecha_recogida>=hoy&&p.fecha_recogida<=domingo) return true
+    if(p.fecha_recogida>domingo) return false
+    return !envConfirmado(p)
   })
 
   const ids=pendientes.map(p=>p.id)
@@ -7668,17 +7669,18 @@ async function loadEnvios(){
     if(!porFecha[f])porFecha[f]=[]
     porFecha[f].push(p)
   })
-  const fechasOrdenadas=Object.keys(porFecha).sort().reverse()
+  const fechasOrdenadas=Object.keys(porFecha).sort()
 
   if(!fechasOrdenadas.length){
-    document.getElementById('resumen-transportistas').innerHTML='<div class="empty">✓ No hay envíos pendientes de confirmar</div>'
+    document.getElementById('resumen-transportistas').innerHTML='<div class="empty">✓ No hay envíos esta semana ni pendientes de confirmar</div>'
     return
   }
 
   let htmlFinal=''
   fechasOrdenadas.forEach(fecha=>{
     const pedidosFecha=porFecha[fecha]
-    const esHoy=fecha===hoy
+    const esHoy=fecha===hoy,esPasado=fecha<hoy
+    const nPend=pedidosFecha.filter(p=>!envConfirmado(p)).length
     const fechaLabel=fecha==='Sin fecha'?'Sin fecha':new Date(fecha+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})
 
     // Agrupar por transportista dentro de esta fecha
@@ -7749,24 +7751,27 @@ async function loadEnvios(){
         '<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px">'+
         '<div style="display:flex;align-items:center;gap:10px"><i class="ti ti-truck" style="font-size:16px;color:var(--text2)"></i>'+
         '<div><div style="font-weight:600;font-size:13px">'+trans+'</div><div style="font-size:11px;color:var(--text3)">'+g.tel+' · '+g.pedidos.length+' pedido'+(g.pedidos.length>1?'s':'')+' · '+totalPalets+' palets</div></div></div>'+
-        '<span class="badge b-warn">Pendiente</span></div>'+
+        (g.pedidos.every(envConfirmado)?'<span class="badge b-pass"><i class="ti ti-check"></i> Confirmado</span>':'<span class="badge b-warn">'+g.pedidos.filter(p=>!envConfirmado(p)).length+' pendiente'+(g.pedidos.filter(p=>!envConfirmado(p)).length>1?'s':'')+'</span>')+'</div>'+
         envResumenPalets(g.pedidos,prodMap)+
         '<table class="desktop-table tabla-compacta" style="width:100%"><thead><tr><th>Ref</th><th>Origen</th><th>Cliente</th><th>Productos</th><th>Palets</th><th>Destino</th><th>€/kg venta</th><th>Estado</th><th>Transporte</th></tr></thead><tbody>'+filas+'</tbody></table>'+
         '<div class="mobile-cards" style="padding:10px">'+cardsTrans+'</div>'+
       '</div>'
     })
 
-    htmlFinal+='<div style="margin-bottom:20px">'+
+    htmlFinal+='<div style="margin-bottom:20px'+(esPasado&&!nPend?';opacity:.7':'')+'"'+(esHoy?' id="env-dia-hoy"':'')+'>'+
       '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid '+(esHoy?'var(--accent)':'var(--border2)')+'">'+
         '<i class="ti ti-calendar" style="color:'+(esHoy?'var(--accent)':'var(--text3)')+'"></i>'+
         '<span style="font-size:14px;font-weight:600;text-transform:capitalize;color:'+(esHoy?'var(--accent)':'var(--text)')+'">'+fechaLabel+(esHoy?' (hoy)':'')+'</span>'+
-        '<span class="badge b-warn" style="margin-left:auto">'+pedidosFecha.length+' pendiente'+(pedidosFecha.length>1?'s':'')+'</span>'+
+        '<span style="margin-left:auto;display:flex;gap:6px;align-items:center"><span style="font-size:12px;color:var(--text3)">'+pedidosFecha.length+' pedido'+(pedidosFecha.length>1?'s':'')+' · '+pedidosFecha.reduce((a,p)=>a+(parseFloat(p.palets)||0),0)+' palets</span>'+
+          (nPend?'<span class="badge b-warn">'+nPend+' pendiente'+(nPend>1?'s':'')+'</span>':'<span class="badge b-pass"><i class="ti ti-check"></i> Todo confirmado</span>')+'</span>'+
       '</div>'+
       bloquesFecha+
     '</div>'
   })
 
-  document.getElementById('resumen-transportistas').innerHTML=htmlFinal
+  document.getElementById('resumen-transportistas').innerHTML=(porFecha[hoy]?'':'<div class="empty" style="margin-bottom:14px">Hoy no hay envíos</div>')+htmlFinal
+  // Llevar la vista al día de hoy
+  const dh=document.getElementById('env-dia-hoy');if(dh&&fechasOrdenadas[0]!==hoy)setTimeout(()=>dh.scrollIntoView({block:'start',behavior:'smooth'}),50)
 }
 
 async function loadEnviosHistorico(){
@@ -10093,7 +10098,7 @@ async function cvPDF(id){
     '<div class="parte"><div class="lbl">Agricultor / proveedor</div><strong>'+e(c.agricultor)+'</strong>'+(c.agricultor_nif?'<br>NIF: '+e(c.agricultor_nif):'')+(c.agricultor_direccion?'<br>'+e(c.agricultor_direccion):'')+'<br><span style="color:#6b6b67">Régimen: '+e(reg[0])+'</span></div></div>'+
     (origen?'<div class="section"><div class="st">Origen de la fruta</div><table><thead><tr><th>Nº partida</th><th>Entrada</th><th>Lote prov.</th><th>Producto</th><th>Campo</th><th style="text-align:right">Kg entrada</th><th>Confección</th><th>Lote del día</th><th style="text-align:right">Kg trabajados</th></tr></thead><tbody>'+origen+'</tbody></table></div>':'')+
     '<div class="section"><div class="st">Liquidación por categoría</div><table><thead><tr><th>Categoría</th><th style="text-align:right">Kg</th><th style="text-align:right">%</th><th style="text-align:right">Precio</th><th style="text-align:right">Importe</th></tr></thead><tbody>'+lineasHtml+
-      '<tr style="font-weight:700;background:#f5f5f4"><td style="padding:6px 8px">Total fruta</td><td style="padding:6px 8px;text-align:right">'+kg(kgTot)+' kg</td><td></td><td style="padding:6px 8px;text-align:right">'+(kgLiq?((+c.bruto)/kgLiq).toLocaleString('es-ES',{minimumFractionDigits:3,maximumFractionDigits:3})+' €/kg medio':'')+'</td><td style="padding:6px 8px;text-align:right">'+eur(c.bruto)+'</td></tr></tbody></table></div>'+
+      '<tr style="font-weight:700;background:#f5f5f4"><td style="padding:6px 8px">Total fruta</td><td style="padding:6px 8px;text-align:right">'+kg(kgTot)+' kg</td><td></td><td></td><td style="padding:6px 8px;text-align:right">'+eur(c.bruto)+'</td></tr></tbody></table></div>'+
     (gastosHtml?'<div class="section"><div class="st">Gastos y deducciones</div><table><thead><tr><th>Concepto</th><th style="text-align:right">Tarifa</th><th style="text-align:right">Importe</th></tr></thead><tbody>'+gastosHtml+'</tbody></table></div>':'')+
     '<div class="section" style="display:flex;justify-content:flex-end"><table style="width:360px;border:1px solid #e0e0dc">'+tot('Importe bruto de la fruta',c.bruto)+(+c.gastos_total?tot('Gastos y deducciones',c.gastos_total,true):'')+tot('<strong>Base imponible</strong>',c.base)+
       (+c.iva_pct?tot(reg[2]+' '+c.iva_pct+' %',c.iva_importe):'')+(+c.retencion_importe?tot('Retención IRPF '+c.retencion_pct+' %',c.retencion_importe,true):'')+tot('TOTAL A PERCIBIR',c.total,false,true)+'</table></div>'+
