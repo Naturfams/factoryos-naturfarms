@@ -5236,7 +5236,7 @@ async function permRestablecer(){
 // ══ Versión de la app y actualización automática ══
 // La app instalada en el móvil se queda abierta en segundo plano y no vuelve a cargar la página:
 // al volver a ella (o cada 30 min) se comprueba si hay una versión nueva subida a GitHub y se recarga sola.
-const APP_VERSION='2026.12.20-8'
+const APP_VERSION='2026.12.22-1'
 async function appBuscarVersion(manual){
   try{
     const r=await fetch('./index.html?v='+Date.now(),{cache:'no-store'})
@@ -7594,6 +7594,40 @@ function verInforme(controlId){
 }
 
 // ── ENVÍOS ────────────────────────────────────────────────────
+// Tipo de palet para los recuentos: Euro (80×120), Industrial (americano 100×120) u otros
+function envTipoPalet(t){
+  const x=cn(t||'')
+  if(!x)return 'sin'
+  if(x.includes('euro')||x.includes('80x120')||x.includes('80×120'))return 'euro'
+  if(x.includes('americano')||x.includes('industrial')||x.includes('100x120')||x.includes('100×120'))return 'ind'
+  return 'otro'
+}
+// Recuento de palets de un transportista: por tipo (Euro / Industrial) y por destino
+function envResumenPalets(pedidos,prodMap){
+  const TIP=[['euro','Euro'],['ind','Industrial'],['otro','Otros'],['sin','Sin tipo']]
+  const tot={euro:0,ind:0,otro:0,sin:0},dest={}
+  pedidos.forEach(p=>{
+    const d=p.destino_mercancia||p.destinatario||('Dir. cliente · '+(p.clientes?.nombre||'—'))
+    const fila=dest[d]=dest[d]||{euro:0,ind:0,otro:0,sin:0,n:0};fila.n++
+    let asignados=0
+    ;(prodMap[p.id]||[]).forEach(pr=>{const n=parseFloat(pr.num_palets)||0;if(!n)return;const k=envTipoPalet(pr.tipo_palet);fila[k]+=n;tot[k]+=n;asignados+=n})
+    const resto=(parseFloat(p.palets)||0)-asignados
+    if(resto>0){fila.sin+=resto;tot.sin+=resto}
+  })
+  const num=v=>Math.round(v*100)/100
+  const usados=TIP.filter(([k])=>tot[k]>0)
+  if(!usados.length)return ''
+  const chip=(k,l,v)=>'<span style="display:inline-flex;align-items:baseline;gap:4px;padding:3px 9px;border-radius:99px;font-size:12px;background:'+(k==='euro'?'var(--accent-bg,#e8f3ea)':k==='ind'?'#e8eef8':'var(--bg3)')+';color:'+(k==='euro'?'var(--green-text)':k==='ind'?'#2c4f8a':'var(--text2)')+'"><strong style="font-size:13px">'+num(v)+'</strong>'+l+'</span>'
+  const filas=Object.entries(dest).sort((a,b)=>Object.values(b[1]).reduce((x,y)=>x+y,0)-Object.values(a[1]).reduce((x,y)=>x+y,0))
+  return '<div style="padding:8px 14px;border-bottom:1px solid var(--border);display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em">Palets</span>'+usados.map(([k,l])=>chip(k,l,tot[k])).join('')+'</div>'+
+    '<table style="font-size:12px;border-collapse:collapse;width:auto;flex:0 1 560px;min-width:260px"><thead><tr><th style="text-align:left;padding:2px 8px 2px 0;font-size:10.5px;color:var(--text3);background:none;border:0">Destino</th>'+
+      usados.map(([k,l])=>'<th style="text-align:right;padding:2px 8px;font-size:10.5px;color:var(--text3);background:none;border:0">'+l+'</th>').join('')+'<th style="text-align:right;padding:2px 0 2px 8px;font-size:10.5px;color:var(--text3);background:none;border:0">Total</th></tr></thead><tbody>'+
+      filas.map(([d,f])=>'<tr><td style="padding:2px 8px 2px 0;border:0"><i class="ti ti-map-pin" style="color:var(--text3)"></i> '+tpEsc(d)+(f.n>1?' <span style="color:var(--text3)">('+f.n+' ped.)</span>':'')+'</td>'+
+        usados.map(([k])=>'<td style="text-align:right;padding:2px 8px;border:0">'+(f[k]?'<strong>'+num(f[k])+'</strong>':'<span style="color:var(--text3)">—</span>')+'</td>').join('')+
+        '<td style="text-align:right;padding:2px 0 2px 8px;border:0;font-weight:700">'+num(f.euro+f.ind+f.otro+f.sin)+'</td></tr>').join('')+
+    '</tbody></table></div>'
+}
 async function loadEnvios(){
   const hoy=new Date().toISOString().split('T')[0]
   const desde=new Date(Date.now()-10*86400000).toISOString().split('T')[0]
@@ -7716,6 +7750,7 @@ async function loadEnvios(){
         '<div style="display:flex;align-items:center;gap:10px"><i class="ti ti-truck" style="font-size:16px;color:var(--text2)"></i>'+
         '<div><div style="font-weight:600;font-size:13px">'+trans+'</div><div style="font-size:11px;color:var(--text3)">'+g.tel+' · '+g.pedidos.length+' pedido'+(g.pedidos.length>1?'s':'')+' · '+totalPalets+' palets</div></div></div>'+
         '<span class="badge b-warn">Pendiente</span></div>'+
+        envResumenPalets(g.pedidos,prodMap)+
         '<table class="desktop-table tabla-compacta" style="width:100%"><thead><tr><th>Ref</th><th>Origen</th><th>Cliente</th><th>Productos</th><th>Palets</th><th>Destino</th><th>€/kg venta</th><th>Estado</th><th>Transporte</th></tr></thead><tbody>'+filas+'</tbody></table>'+
         '<div class="mobile-cards" style="padding:10px">'+cardsTrans+'</div>'+
       '</div>'
